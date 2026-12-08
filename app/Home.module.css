@@ -1,8 +1,8 @@
-.page { width: min(100% - 48px, 760px); margin: 0 auto; padding: 72px 0 28px; display: flex; flex-direction: column; gap: 64px; color: var(--chakra-colors-text-primary); }
+.page { width: min(100% - 48px, 760px); margin: 0 auto; padding: var(--sp-16) 0 var(--sp-24); display: flex; flex-direction: column; gap: var(--sp-16); color: var(--chakra-colors-text-primary); }
 .page a { text-decoration: none; }
 .page a:focus-visible { outline: 2px solid #bca6d6; outline-offset: 5px; border-radius: 3px; }
-.intro { display: flex; flex-direction: column; gap: 23px; }
-.introTop { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: 20px; margin-bottom: 8px; }
+.intro { display: flex; flex-direction: column; gap: var(--sp-6); }
+.introTop { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: var(--sp-5); margin-bottom: var(--sp-2); }
 .identity { min-width: 0; }
 .music { grid-column: 1 / -1; }
 @media (min-width: 1180px) { .music { position: fixed; top: 24px; right: 32px; z-index: 20; } }
@@ -17,7 +17,7 @@
 @media (prefers-reduced-motion: reduce) { .bio button[data-active] .bioIcon { animation: none; } }
 .dream { margin-top: var(--chakra-space-readingParagraph); }
 .bio p + p { margin-top: var(--chakra-space-readingParagraph); }
-.socials { display: flex; flex-wrap: wrap; gap: 12px 22px; font-size: var(--chakra-fontSizes-caption); color: var(--chakra-colors-text-secondary); }
+.socials { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); font-size: var(--chakra-fontSizes-caption); color: var(--chakra-colors-text-secondary); }
 .socials a { display: inline-flex; align-items: center; gap: 7px; min-height: 28px; }
 .journey { position: relative; z-index: 2; scroll-margin-top: 32px; }
 .timeline { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--chakra-space-readingGroup); }
@@ -30,15 +30,15 @@
 .empty { color: #a39aaf; padding: 24px 0; }
 @media (hover: hover) and (pointer: fine) { .socials a:hover, .timeline a:hover { color: #eee5f8; } }
 @media (max-width: 760px) { .music { position: fixed; top: 16px; right: 16px; z-index: 20; } }
-@media (max-width: 600px) { .page { width: calc(100% - 40px); padding-top: 40px; gap: 48px; } .introTop { grid-template-columns: 64px minmax(0, 1fr); gap: 16px; } .intro h1 { font-size: 27px; }  .socials { gap: 10px 17px; } .timeline li { grid-template-columns: 48px minmax(0, 1fr); column-gap: 16px; } }
+@media (max-width: 600px) { .page { width: calc(100% - 40px); padding-top: var(--sp-8); gap: var(--sp-12); } .introTop { grid-template-columns: 64px minmax(0, 1fr); gap: 16px; } .intro h1 { font-size: 27px; }  .socials { gap: var(--sp-3) var(--sp-4); } .timeline li { grid-template-columns: 48px minmax(0, 1fr); column-gap: 16px; } }
 
 .section { min-width: 0; scroll-margin-top: 32px; }
-.sectionHeading { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
+.sectionHeading { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-5); margin-bottom: var(--sp-6); }
 .sectionHeading h2 { font-size: 22px; font-weight: 500; line-height: 1.4; }
 .labHeading { justify-content: center; }
 .more { flex-shrink: 0; color: #baacc8; font-size: 14px; text-decoration: none; }
-.postsGrid { --cover-ratio: 16 / 9; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 20px; }
-.booksGrid { display: grid; grid-template-columns: repeat(4, 112px); justify-content: space-between; gap: 32px; align-items: start; }
+.postsGrid { --cover-ratio: 16 / 9; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-8) var(--sp-6); }
+.booksGrid { display: grid; grid-template-columns: repeat(4, 112px); justify-content: space-between; gap: var(--sp-8); align-items: start; }
 .labGallery { position: relative; left: 50%; width: min(1120px, calc(100vw - 48px)); transform: translateX(-50%); }
 @media (max-width: 600px) { .labGallery { width: calc(100vw - 40px); } }
-@media (max-width: 600px) { .postsGrid { gap: 24px 16px; } .booksGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; } }
+@media (max-width: 600px) { .postsGrid { gap: var(--sp-8) var(--sp-4); } .booksGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-8) var(--sp-6); } }

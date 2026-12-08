@@ -1,5 +1,5 @@
 import { formatUrlArticle } from "@/app/_lib/formatUrl";
-import { Image, Text, VStack } from "@chakra-ui/react";
+import { Image, VStack } from "@chakra-ui/react";
 
 export function ImageBlock({
   imagePath,
@@ -17,9 +17,6 @@ export function ImageBlock({
         fallbackStrategy={"onError"}
         borderRadius="lg"
       />
-      <Text fontSize="caption" color="text.secondary" lineHeight={1.5}>
-        @Bing: {imageAlt}
-      </Text>
     </VStack>
   );
 }

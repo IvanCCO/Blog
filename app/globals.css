@@ -4,6 +4,17 @@
 
 /* Tokens do tema (antes injetados em runtime pelo ChakraProvider); fixos aqui para as páginas que não carregam o Chakra. */
 :root {
+  /* Escala de espaçamento: tudo (gaps, margens, paddings) deve sair daqui. */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+  --sp-24: 96px;
   --chakra-colors-text-primary: #eee9f3;
   --chakra-colors-text-reading: #c8c1d0;
   --chakra-colors-text-secondary: #afa6ba;

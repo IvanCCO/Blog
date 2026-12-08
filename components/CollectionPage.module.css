@@ -1,9 +1,9 @@
-.page { width: min(100% - 48px, 900px); margin: 0 auto; padding: 56px 0 80px; color: var(--chakra-colors-text-primary); }
-.header { margin-bottom: 40px; }
-.header h1 { font-size: var(--chakra-fontSizes-pageTitle); line-height: 1.25; font-weight: 500; margin-top: 26px; }
-.booksGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 50px 32px; align-items: start; }
-.postsGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; align-items: start; }
-.postGroups { display: flex; flex-direction: column; gap: 52px; }
-.year { font-size: 22px; line-height: 1.4; font-weight: 600; color: var(--chakra-colors-text-primary); font-variant-numeric: lining-nums tabular-nums; margin-bottom: 22px; }
+.page { width: min(100% - 48px, 900px); margin: 0 auto; padding: var(--sp-16) 0 var(--sp-24); color: var(--chakra-colors-text-primary); }
+.header { margin-bottom: var(--sp-12); }
+.header h1 { font-size: var(--chakra-fontSizes-pageTitle); line-height: 1.25; font-weight: 500; margin-top: var(--sp-6); }
+.booksGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-12) var(--sp-8); align-items: start; }
+.postsGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-8) var(--sp-6); align-items: start; }
+.postGroups { display: flex; flex-direction: column; gap: var(--sp-12); }
+.year { font-size: 22px; line-height: 1.4; font-weight: 600; color: var(--chakra-colors-text-primary); font-variant-numeric: lining-nums tabular-nums; margin-bottom: var(--sp-6); }
 @media (max-width: 750px) { .booksGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 600px) { .page { width: calc(100% - 40px); padding-top: 32px; } .header { margin-bottom: 30px; } .booksGrid, .postsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; } }
+@media (max-width: 600px) { .page { width: calc(100% - 40px); padding-top: var(--sp-8); } .header { margin-bottom: var(--sp-8); } .booksGrid, .postsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-8) var(--sp-4); } }

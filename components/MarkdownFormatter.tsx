@@ -28,6 +28,7 @@ import { gruvboxDark } from "react-syntax-highlighter/dist/esm/styles/prism";
 import remarkGfm from "remark-gfm";
 import remarkCallout from "@r4ai/remark-callout"
 import remarkToc from "remark-toc";
+import { penColors } from "@/app/_data/palette";
 
 // Só as linguagens que um post pode usar; o Prism completo pesa ~275 KB e nenhum post usa blocos de código hoje.
 for (const [name, language] of Object.entries({ tsx, typescript, javascript, python, bash, json, css })) SyntaxHighlighter.registerLanguage(name, language);
@@ -42,8 +43,11 @@ interface MarkdownText {
 function normalizeHeadingLevels() {
   return (tree: Root) => {
     const levels: number[] = [];
+    let headingIndex = 0;
     for (const node of tree.children) {
       if (node.type !== "heading") continue;
+      // Cada subtítulo ganha, em sequência, uma cor de destaque do design system.
+      node.data = { ...node.data, hProperties: { style: `color: ${penColors[headingIndex++ % penColors.length]}` } };
       const originalDepth = node.depth;
       while (levels.length && levels[levels.length - 1] >= originalDepth) levels.pop();
       node.depth = Math.min(6, levels.length + 2) as typeof node.depth;

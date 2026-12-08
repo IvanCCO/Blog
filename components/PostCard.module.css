@@ -1,5 +1,5 @@
 .card { display: flex; flex-direction: column; width: 100%; min-width: 0; color: var(--chakra-colors-text-primary); text-decoration: none; }
-.cover { width: 100%; aspect-ratio: var(--cover-ratio, 4 / 3); position: relative; overflow: hidden; border-radius: 8px; background: #25202e; margin-bottom: 15px; }
+.cover { width: 100%; aspect-ratio: var(--cover-ratio, 4 / 3); position: relative; overflow: hidden; border-radius: 8px; background: #25202e; margin-bottom: var(--sp-4); }
 .placeholder { height: 100%; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; color: #b9a5ca; background: linear-gradient(145deg, #2c2436, #211d29); font-size: 12px; }
 .number { font-family: var(--font-heading), Georgia, serif; font-size: 46px; line-height: 1; opacity: .45; align-self: flex-end; }
 .card h3 { font-size: 17px; font-weight: 500; line-height: 1.45; margin-top: 0; }
