@@ -32,7 +32,7 @@ export default function Home({ postsListData }: HomeProps) {
         <Rise mode="load" index={0} className={styles.introTop}>
           <Image src={portrait} alt="Ivan Freire" width={64} height={64} priority className={styles.avatar} />
           <div className={styles.identity}>
-            <h1 id="intro-title">Ivan Freire</h1>
+            <h1 id="intro-title"><TrackLink track={featured.nome} accent={accents.violet}>Ivan Freire</TrackLink></h1>
             <p className={styles.subtitle} data-typography-subtitle>Entre diversas contradições, curiosidades e enquadramentos</p>
           </div>
         </Rise>

@@ -23,7 +23,7 @@ type YTWindow = Window & {
 const tracks: Track[] = [...rotation, ...Object.values(featured)];
 const rotationSize = rotation.length;
 
-const thumb = (t: Track) => `https://i.ytimg.com/vi/${t.id}/hqdefault.jpg`;
+const thumb = (t: Track) => t.cover ?? `https://i.ytimg.com/vi/${t.id}/hqdefault.jpg`;
 const maxVolume = 35;
 const fadeOutMs = 700;
 const fadeInMs = 1400;

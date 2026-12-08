@@ -40,5 +40,5 @@
 .postsGrid { --cover-ratio: 16 / 9; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-8) var(--sp-6); }
 .booksGrid { display: grid; grid-template-columns: repeat(4, 112px); justify-content: space-between; gap: var(--sp-8); align-items: start; }
 .labGallery { position: relative; left: 50%; width: min(1120px, calc(100vw - 48px)); transform: translateX(-50%); }
-@media (max-width: 600px) { .labGallery { width: calc(100vw - 40px); } }
+@media (max-width: 600px) { .labGallery { width: calc(100vw - 40px); } .labHeading { justify-content: flex-start; } }
 @media (max-width: 600px) { .postsGrid { gap: var(--sp-8) var(--sp-4); } .booksGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-8) var(--sp-6); } }

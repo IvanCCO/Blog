@@ -11,8 +11,10 @@ export function extractPalette(src: string): Promise<[string, string]> {
         const ctx = canvas.getContext("2d", { willReadFrequently: true });
         if (!ctx) return reject(new Error("no canvas"));
         // Ignora as barras pretas do topo e da base das thumbnails do YouTube.
-        const sy = img.height * 0.2;
-        ctx.drawImage(img, 0, sy, img.width, img.height * 0.6, 0, 0, size, size);
+        // Capa de álbum (quadrada) usa a imagem inteira; frame de vídeo ignora as barras.
+        const square = Math.abs(img.width - img.height) < 2;
+        const sy = square ? 0 : img.height * 0.2;
+        ctx.drawImage(img, 0, sy, img.width, square ? img.height : img.height * 0.6, 0, 0, size, size);
         const { data } = ctx.getImageData(0, 0, size, size);
         const buckets = new Map<number, { r: number; g: number; b: number; n: number; score: number }>();
         for (let i = 0; i < data.length; i += 4) {

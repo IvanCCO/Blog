@@ -13,6 +13,10 @@ export type LinkPreviewData = {
   color?: string;
   /** Vídeo do YouTube que toca (mudo) dentro do preview, enquanto ele está aberto. */
   video?: { id: string; start?: number };
+  /** Só a imagem, sem título nem descrição (a imagem aparece na proporção 4:3, sem corte). */
+  imageOnly?: boolean;
+  /** Largura ÷ altura da imagem no modo `imageOnly` (padrão 4/3). */
+  imageAspect?: number;
 };
 
 type HoverPreviewLinkProps = ComponentPropsWithoutRef<"a"> & {
@@ -133,7 +137,7 @@ export function HoverPreviewLink({ href, preview, variant = "accent", children, 
               />
             </div>
           ) : preview.image && failedImage !== preview.image && (
-            <div className={styles.image}>
+            <div className={`${styles.image} ${preview.imageOnly ? styles.imageOnly : ""}`} style={preview.imageOnly && preview.imageAspect ? { aspectRatio: preview.imageAspect } : undefined}>
               <Image
                 src={preview.image}
                 alt=""
@@ -143,10 +147,13 @@ export function HoverPreviewLink({ href, preview, variant = "accent", children, 
               />
             </div>
           )}
-          <div className={styles.body}>
-            <span className={styles.title}>{preview.title}</span>
-            <p className={styles.description}>{preview.description}</p>
-          </div>
+          {/* Nos vídeos o próprio player basta: sem título nem descrição. */}
+          {!preview.video && !preview.imageOnly && (
+            <div className={styles.body}>
+              <span className={styles.title}>{preview.title}</span>
+              <p className={styles.description}>{preview.description}</p>
+            </div>
+          )}
         </div>,
         document.body,
       )}

@@ -30,7 +30,7 @@ const previews: Record<string, LinkPreviewData> = {
   "https://nextjs.org": { title: "Next.js", description: "O framework React da Vercel para criar aplicações web completas.", image: img("nextjs") },
   "https://github.com/IvanCCO/Blog": { title: "IvanCCO/Blog", description: "O código-fonte deste blog, aberto no GitHub.", image: img("github-blog") },
   "https://www.notion.so": { title: "Notion", description: "Espaço de trabalho para anotações, documentos e projetos.", image: img("notion") },
-  "https://kindletwonotion.com": { title: "KindleTwoNotion", description: "Destaques e anotações do Kindle organizados no Notion.", image: "/previews/kindletwonotion.png", icon: "/previews/kindletwonotion-icon.jpg", color: "#e9b977" },
+  "https://kindletwonotion.com": { title: "KindleTwoNotion", description: "Destaques e anotações do Kindle organizados no Notion.", image: "/previews/kindletwonotion.webp", icon: "/previews/kindletwonotion-icon.jpg", color: "#e9b977" },
 };
 
 const normalize = (url: string) => {
