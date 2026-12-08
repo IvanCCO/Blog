@@ -17,6 +17,15 @@ export type Book = {
 // Translated names of the same work are deduplicated; reading status is unknown.
 export const books: Book[] = [
   {
+    "id": "o-almanaque-de-naval-ravikant",
+    "title": "O Almanaque de Naval Ravikant",
+    "author": "Eric Jorgenson",
+    "imageUrl": "/books/o-almanaque-de-naval-ravikant.webp",
+    "href": "https://link.amazon/B0hXidO6U",
+    "sourceCommit": "user-request-2026-12-08",
+    "category": "Negócios"
+  },
+  {
     "id": "aprendizagem-autorregulada",
     "title": "Aprendizagem Autorregulada",
     "author": "Evely Boruchovitch; Maria Aparecida Mezzalira Gomes",

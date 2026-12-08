@@ -4,7 +4,7 @@ const img = (name: string) => `/previews/links/${name}.jpg`;
 
 /** Previews dos links externos usados nos posts. A chave é a URL sem query, hash nem barra final. */
 const previews: Record<string, LinkPreviewData> = {
-  "https://amzn.to/4hYoS72": { title: "O almanaque de Naval Ravikant", description: "Guia de riqueza e felicidade, com as ideias de Naval Ravikant reunidas por Eric Jorgenson." },
+  "https://amzn.to/4hYoS72": { title: "O almanaque de Naval Ravikant", description: "Guia de riqueza e felicidade, com as ideias de Naval Ravikant reunidas por Eric Jorgenson. É dele a ideia de fugir da competição, o tema deste texto." },
   "https://amzn.to/41q1RTl": { title: "De zero a um", description: "Peter Thiel sobre como construir o futuro e criar empresas que inovam de verdade.", image: img("de-zero-a-um") },
   "https://amzn.to/3BXC9MY": { title: "How to Take Smart Notes", description: "Sönke Ahrens apresenta o método Zettelkasten para escrever, pensar e aprender melhor.", image: img("smart-notes") },
   "https://amzn.to/3XQUZOh": { title: "The Millionaire Fastlane", description: "A Via Expressa dos Milionários, de MJ DeMarco. Só encontrei a versão em inglês.", image: img("millionaire-fastlane") },

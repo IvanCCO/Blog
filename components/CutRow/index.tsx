@@ -124,8 +124,13 @@ export function CutRow({ label, entries }: { label: string; entries: TimelineYea
       // as lâminas relaxam quando a tesoura para
       if (!s.finished && now - s.lastMove > 120) setBlades(0);
       let steps = 0;
+      // medição opcional (só se a página definir window.__cutPerf = []): tempo de simulação e de desenho por quadro
+      const perf = (window as unknown as { __cutPerf?: number[][] }).__cutPerf;
+      const t0 = perf ? performance.now() : 0;
       while (acc >= FIXED && steps++ < 8) { cloth.step(FIXED); acc -= FIXED; }
+      const t1 = perf ? performance.now() : 0;
       paint();
+      if (perf) perf.push([t1 - t0, performance.now() - t1, steps]);
       if (s.finished) {
         if (!cloth.freeCount() || now - s.fallStart > 6500) {
           cloth.dismissFree();

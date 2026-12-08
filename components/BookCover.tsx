@@ -15,7 +15,7 @@ export function BookCover({ title, imageUrl, priority = false }: { title: string
             src={imageUrl}
             alt={`Capa de ${title}`}
             fill
-            sizes="(max-width: 600px) 96px, 112px"
+            sizes="148px"
             unoptimized
             priority={priority}
             className={styles.image}
