@@ -19,9 +19,11 @@ export type LinkPreviewData = {
 type HoverPreviewLinkProps = ComponentPropsWithoutRef<"a"> & {
   href: string;
   preview: LinkPreviewData;
+  /** `accent`: sempre colorido. `ghost`: texto comum até o hover, como os links de ação da bio. */
+  variant?: "accent" | "ghost";
 };
 
-export function HoverPreviewLink({ href, preview, children, className, style, ...props }: HoverPreviewLinkProps) {
+export function HoverPreviewLink({ href, preview, variant = "accent", children, className, style, ...props }: HoverPreviewLinkProps) {
   const reducedMotion = useReducedMotion();
   const previewId = useId();
   const [failedImage, setFailedImage] = useState<string>();
@@ -58,7 +60,7 @@ export function HoverPreviewLink({ href, preview, children, className, style, ..
           href={href}
           aria-describedby={[props["aria-describedby"], `popover-content-${previewId}`].filter(Boolean).join(" ")}
           rel={props.rel ?? (props.target === "_blank" ? "noopener noreferrer" : undefined)}
-          className={[styles.link, className].filter(Boolean).join(" ")}
+          className={[styles.link, variant === "ghost" && styles.ghost, className].filter(Boolean).join(" ")}
           style={{ "--link-accent": preview.color ?? "var(--chakra-colors-text-link)", ...style } as CSSProperties}
         >
           {preview.icon && <Image className={styles.icon} src={preview.icon} width={19} height={19} alt="" />}

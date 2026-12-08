@@ -22,7 +22,20 @@ a.link.link {
   .link:hover .label::after { transform: rotate(0); }
 }
 
-@media (prefers-reduced-motion: reduce) { .label::after { transition: none; } }
+/* Variante ghost: parece texto corrido; no hover/foco ganha a cor de destaque e o sublinhado "caneta" é desenhado. */
+a.link.ghost { color: inherit; transition: color 160ms ease-out; }
+.ghost .label { text-decoration: underline dotted #ffffff30; text-underline-offset: 5px; text-decoration-thickness: 1px; transition: text-decoration-color 160ms ease-out; }
+.ghost .label::after { transform: scaleX(0) rotate(-1deg); transition: transform 120ms ease-out; }
+a.link.ghost:focus-visible, a.link.ghost[aria-expanded="true"] { color: var(--link-accent); }
+.ghost:focus-visible .label, .ghost[aria-expanded="true"] .label { text-decoration-color: transparent; }
+.ghost:focus-visible .label::after, .ghost[aria-expanded="true"] .label::after { transform: scaleX(1) rotate(-1deg); }
+@media (hover: hover) and (pointer: fine) {
+  a.link.ghost:hover { color: var(--link-accent); }
+  .ghost:hover .label { text-decoration-color: transparent; }
+  .ghost:hover .label::after { transform: scaleX(1) rotate(-1deg); transition: transform 240ms cubic-bezier(0.23, 1, 0.32, 1); }
+}
+
+@media (prefers-reduced-motion: reduce) { .label::after, .ghost .label::after { transition: none !important; } }
 
 .card { font-family: Georgia, "Times New Roman", serif; }
 .image { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #25202e; border-bottom: 1px solid #ffffff12; }

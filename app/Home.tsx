@@ -67,7 +67,7 @@ export default function Home({ postsListData }: HomeProps) {
                 {entry.paragraphs.map((parts, index) => (
                   <p key={index}>
                     {parts.map((part, partIndex) => part.href && part.preview ? (
-                      <HoverPreviewLink key={partIndex} href={part.href} preview={part.preview} target="_blank" rel="noopener noreferrer">{part.text}</HoverPreviewLink>
+                      <HoverPreviewLink key={partIndex} variant="ghost" href={part.href} preview={part.preview} target="_blank" rel="noopener noreferrer">{part.text}</HoverPreviewLink>
                     ) : part.href ? (
                       <a key={partIndex} href={part.href} target="_blank" rel="noopener noreferrer">{part.text}</a>
                     ) : part.text)}
