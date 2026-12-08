@@ -8,18 +8,22 @@ export function LabGallery({ items }: { items: LabItem[] }) {
     <ul className={styles.gallery}>
       {items.map((item) => {
         const external = item.href?.startsWith("https://") || item.href?.startsWith("http://");
+        const showCaption = item.showCaption !== false;
         const content = (
-          <figure className={styles.card}>
+          <figure className={`${styles.card} ${showCaption ? "" : styles.photo}`}>
             <Image
               src={item.image}
               alt={item.alt}
+              unoptimized
               sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 1168px) calc((100vw - 68px) / 2), 550px"
               className={styles.image}
             />
-            <figcaption className={styles.caption}>
-              <span className={styles.title}>{item.title}</span>
-              <span className={styles.description}>{item.description}</span>
-            </figcaption>
+            {showCaption && (
+              <figcaption className={styles.caption}>
+                <span className={styles.title}>{item.title}</span>
+                <span className={styles.description}>{item.description}</span>
+              </figcaption>
+            )}
           </figure>
         );
 

@@ -1,6 +1,9 @@
 import type { StaticImageData } from "next/image";
-import anotherGrid from "@/public/lab/another-grid.png";
-import kindle2notion from "@/public/lab/kindle2notion.png";
+import anotherGrid from "@/public/lab/another-grid.webp";
+import kindle2notion from "@/public/lab/kindle2notion.webp";
+import cachorroNaPraia from "@/public/lab/cachorro-na-praia.webp";
+import fotografiaNoturna from "@/public/lab/fotografia-noturna.webp";
+import mementoTasks from "@/public/lab/memento-tasks.webp";
 
 export type LabItem = {
   id: string;
@@ -10,6 +13,8 @@ export type LabItem = {
   alt: string;
   /** Sem href, o item é apenas uma imagem com legenda. */
   href?: string;
+  /** Oculta a legenda e os efeitos visuais para fotos simples. */
+  showCaption?: boolean;
 };
 
 export const labItems: LabItem[] = [
@@ -22,11 +27,34 @@ export const labItems: LabItem[] = [
     href: "https://github.com/IvanCCO/another-grid-plugin",
   },
   {
+    id: "cachorro-na-praia",
+    title: "Um mergulho",
+    description: "Uma tarde de sol e água com meu cachorro.",
+    image: cachorroNaPraia,
+    alt: "Cachorro na água, sob um guarda-sol rosa, em um dia ensolarado.",
+    showCaption: false,
+  },
+  {
     id: "kindle2notion",
     title: "Kindle2Notion",
     description: "Dos destaques do Kindle para as páginas do Notion.",
     image: kindle2notion,
     alt: "Página do Kindle2Notion, ferramenta que leva os destaques do Kindle para o Notion.",
     href: "https://www.kindletwonotion.com/en",
+  },
+  {
+    id: "fotografia-noturna",
+    title: "Luz no escuro",
+    description: "Uma cena noturna em um ambiente iluminado por luminárias circulares.",
+    image: fotografiaNoturna,
+    alt: "Pessoa fotografando em um ambiente escuro com luminárias circulares acesas ao fundo.",
+    showCaption: false,
+  },
+  {
+    id: "memento-tasks",
+    title: "Tarefas com prazo",
+    description: "Juntei minhas tarefas do Notion à porcentagem da vida já vivida: produtividade com prazo de validade.",
+    image: mementoTasks,
+    alt: "Tela de bloqueio com tarefas sincronizadas do Notion e uma barra mostrando 27,08% da vida já vivida.",
   },
 ];

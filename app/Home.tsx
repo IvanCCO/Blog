@@ -3,9 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { PostCard, type PostCardData } from "@/components/PostCard";
-import { FiGithub, FiInstagram, FiLinkedin, FiScissors, FiYoutube } from "react-icons/fi";
+import { FiGithub, FiInstagram, FiLinkedin, FiYoutube } from "react-icons/fi";
 import { BookCard } from "@/components/BookCard";
-import { brioLink, socialLinks, timeline } from "./_data/profile";
+import { brioLink, cutPhotos, socialLinks, timeline } from "./_data/profile";
 import { books } from "./_data/books";
 import { labItems } from "./_data/lab";
 import { LabGallery } from "@/components/LabGallery";
@@ -13,6 +13,7 @@ import { BeerMug, BrazilFlag, SaoPauloFlag } from "@/components/BioIcons";
 import { TrackLink } from "@/components/TrackLink";
 import { featured } from "./_data/music";
 import { accents } from "./_data/palette";
+import { CutRow } from "@/components/CutRow";
 import { DreamLink } from "@/components/DreamLink";
 import { Rise } from "@/components/Rise";
 import { MusicCard } from "@/components/MusicCard/MusicCard";
@@ -57,8 +58,7 @@ export default function Home({ postsListData }: HomeProps) {
         <ol className={styles.timeline}>
           {timeline.map((entry, entryIndex) => "cut" in entry ? (
             <Rise as="li" key={`cut-${entryIndex}`} index={entryIndex} className={styles.cut}>
-              <FiScissors aria-hidden="true" size={13} />
-              <span>{entry.cut}</span>
+              <CutRow label={entry.cut} photos={cutPhotos} />
             </Rise>
           ) : (
             <Rise as="li" key={entry.year} index={entryIndex}>

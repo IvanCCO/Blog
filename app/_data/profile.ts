@@ -89,3 +89,10 @@ export const brioLink = {
     color: "#6ea0ff",
   } satisfies LinkPreviewData,
 };
+
+/** Fotos que aparecem no "buraco" da linha de corte da timeline (em ordem cronológica). */
+export const cutPhotos = [
+  { year: "2007", src: "/timeline/2007.jpg", alt: "Eu criança, fantasiado de vampiro" },
+  { year: "2013", src: "/timeline/2013.jpg", alt: "Eu com o rosto pintado de caveira" },
+  { year: "2021", src: "/timeline/2021.jpg", alt: "Eu em uma pedra, com a praia ao fundo" },
+];
