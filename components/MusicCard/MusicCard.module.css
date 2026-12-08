@@ -43,7 +43,7 @@
   .blobA, .blobB { animation: none; } .vinyl::before { animation: none; } .cover, .vinyl, .glow { transition: none; } .cover img, .text { animation: none; } }
 
 /* Mobile: só a capa no canto; o vinil fica "dentro" e sai para o lado ao tocar. */
-@media (max-width: 760px) {
+@media (max-width: 1179px) {
   .root { width: 56px; height: 56px; }
   .led { border-radius: 10px; filter: blur(10px); }
   .card { padding: 0; gap: 0; overflow: visible; border: 0; border-radius: 0; background: none; }

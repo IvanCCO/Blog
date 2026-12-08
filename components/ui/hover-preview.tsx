@@ -32,6 +32,9 @@ const EXIT_MS = 100;
 const GAP = 10;
 const MARGIN = 16;
 
+/** Telas sem hover (celular/tablet): o 1º toque abre o preview e o toque no preview abre o link. */
+const noHover = () => typeof window !== "undefined" && window.matchMedia("(hover: none)").matches;
+
 type Position = { left: number; top: number; width: number; below: boolean };
 
 /**
@@ -81,11 +84,18 @@ export function HoverPreviewLink({ href, preview, variant = "accent", children, 
     if (!mounted) return;
     const dismiss = () => close(0);
     const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") dismiss(); };
+    const onOutside = (event: PointerEvent) => {
+      const target = event.target as Node;
+      if (cardRef.current?.contains(target) || anchorRef.current?.contains(target)) return;
+      dismiss();
+    };
     document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onOutside);
     window.addEventListener("scroll", dismiss, { passive: true });
     window.addEventListener("resize", dismiss);
     return () => {
       document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onOutside);
       window.removeEventListener("scroll", dismiss);
       window.removeEventListener("resize", dismiss);
     };
@@ -105,10 +115,17 @@ export function HoverPreviewLink({ href, preview, variant = "accent", children, 
         rel={props.rel ?? (props.target === "_blank" ? "noopener noreferrer" : undefined)}
         className={[styles.link, variant === "ghost" && styles.ghost, className].filter(Boolean).join(" ")}
         style={{ "--link-accent": preview.color ?? "var(--chakra-colors-text-link)", ...style } as CSSProperties}
-        onMouseEnter={() => open(OPEN_DELAY)}
-        onMouseLeave={() => close(CLOSE_DELAY)}
-        onFocus={() => open(0)}
-        onBlur={() => close(0)}
+        onClick={event => {
+          props.onClick?.(event);
+          // Sem hover: o primeiro toque só mostra o preview; com ele aberto, o toque segue o link.
+          if (event.defaultPrevented || !noHover() || (mounted && shown)) return;
+          event.preventDefault();
+          open(0);
+        }}
+        onMouseEnter={() => { if (!noHover()) open(OPEN_DELAY); }}
+        onMouseLeave={() => { if (!noHover()) close(CLOSE_DELAY); }}
+        onFocus={() => { if (!noHover()) open(0); }}
+        onBlur={() => { if (!noHover()) close(0); }}
       >
         {preview.icon && <Image className={styles.icon} src={preview.icon} width={19} height={19} alt="" />}
         <span className={styles.label}>{children}</span>
@@ -121,8 +138,13 @@ export function HoverPreviewLink({ href, preview, variant = "accent", children, 
           className={`${styles.card} ${shown ? styles.cardShown : ""}`}
           data-below={pos?.below ? "" : undefined}
           style={{ left: pos?.left ?? 0, top: pos?.top ?? 0, width: pos?.width ?? 300, visibility: pos ? "visible" : "hidden" }}
-          onMouseEnter={() => open(0)}
-          onMouseLeave={() => close(CLOSE_DELAY)}
+          onMouseEnter={() => { if (!noHover()) open(0); }}
+          onMouseLeave={() => { if (!noHover()) close(CLOSE_DELAY); }}
+          onClick={() => {
+            // O preview inteiro é clicável: leva para o mesmo destino do link.
+            if (props.target === "_blank") window.open(href, "_blank", "noopener,noreferrer");
+            else window.location.assign(href);
+          }}
         >
           {preview.video ? (
             <div className={styles.image}>
