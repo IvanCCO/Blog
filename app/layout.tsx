@@ -1,6 +1,6 @@
 import { Providers } from "./providers";
 import "./globals.css";
-import { Metadata } from "next";
+import { Metadata, Viewport } from "next";
 import { formatUrlDefault } from "./_lib/formatUrl";
 import { Analytics } from "@vercel/analytics/react";
 import { Blog, WithContext } from "schema-dts";
@@ -8,6 +8,8 @@ import Script from "next/script";
 import { allPosts } from "@/.contentlayer/generated";
 import Header from "@/components/Header";
 import { lora } from "./fonts";
+
+export const viewport: Viewport = { colorScheme: "dark", themeColor: "#16141c" };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.ivanfreire.me"),

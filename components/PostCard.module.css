@@ -1,0 +1,7 @@
+.card { display: flex; flex-direction: column; width: 100%; min-width: 0; color: var(--chakra-colors-text-primary); text-decoration: none; }
+.cover { width: 100%; aspect-ratio: 4 / 3; position: relative; overflow: hidden; border-radius: 8px; background: #25202e; margin-bottom: 15px; }
+.placeholder { height: 100%; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; color: #b9a5ca; background: linear-gradient(145deg, #2c2436, #211d29); font-size: 12px; }
+.number { font-family: var(--font-heading), Georgia, serif; font-size: 46px; line-height: 1; opacity: .45; align-self: flex-end; }
+.card h3 { font-size: 17px; font-weight: 500; line-height: 1.45; margin-top: 0; }
+.card > p { font-weight: 400; color: var(--chakra-colors-text-secondary); font-size: var(--chakra-fontSizes-cardDescription); line-height: 1.6; margin-top: 8px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.card:focus-visible { outline: 2px solid #bca6d6; outline-offset: 5px; border-radius: 3px; }

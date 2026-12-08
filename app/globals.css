@@ -57,17 +57,6 @@ h4::selection {
   }
 }
 
-/* Barra de progressão dos artigos */
-.progress-bar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 10px;
-  background: #F09394;
-  transform-origin: 0%;
-  z-index: 999;
-}
 
 /* TODO: Ver se tira o before e after pq ta tendo um pequeno bug */
 .gradient::before,
@@ -237,18 +226,26 @@ h6 {
   font-family: var(--font-heading), Georgia, serif;
 }
 
-::-webkit-scrollbar {
-  width: 4px;
-}
+/* Scroll invisível em todos os navegadores (a rolagem continua funcionando). */
+html { scrollbar-width: none; -ms-overflow-style: none; }
+::-webkit-scrollbar { display: none; width: 0; height: 0; }
 
-::-webkit-scrollbar-track {
-  background: #16141c;
+/* Sublinhado "caneta": desenhado da esquerda para a direita no hover, com cor sorteada (usePenColor). */
+.pen-underline {
+  background-image: linear-gradient(var(--pen, #e9b977), var(--pen, #e9b977));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 2px;
+  padding-bottom: 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 120ms ease-out, color 120ms ease-out;
 }
-
-::-webkit-scrollbar-thumb {
-  background-color: #c2410c;
-  border-radius: 10px;
+@media (hover: hover) and (pointer: fine) {
+  [data-pen]:hover .pen-underline { background-size: 100% 2px; color: var(--pen); transition-duration: 240ms; transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
 }
+[data-pen]:focus-visible .pen-underline { background-size: 100% 2px; color: var(--pen); }
+@media (prefers-reduced-motion: reduce) { .pen-underline { transition: none; } }
 
 .formula-text {
   font-family: Georgia, "Times New Roman", serif;
@@ -344,7 +341,7 @@ body::before {
   background-repeat: repeat;
   background-size: 200px 200px;
   pointer-events: none;
-  opacity: 0.265;
+  opacity: 0.14;
   mix-blend-mode: soft-light;
   z-index: 1; 
 }
@@ -383,7 +380,7 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading), Georgia, serif; }
 [data-typography-subtitle] { font-family: var(--font-heading), Georgia, serif; font-style: normal; font-weight: 400; }
 pre, code, pre code, pre code span { font-family: Georgia, "Times New Roman", serif !important; }
 .site-header { position: relative; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 20px; width: min(100% - 40px, 760px); margin: 0 auto; padding: 25px 0; color: #d8d1e0; }
-.site-header > a { font-size: 17px; }
+
 .site-header nav { display: flex; gap: 20px; color: #a69bad; font-size: 13px; }
 .site-header a:focus-visible { outline: 2px solid #bca6d6; outline-offset: 5px; }
 @media (max-width: 480px) { .site-header { gap: 10px; } .site-header nav { gap: 12px; font-size: 12px; } .site-header > a { font-size: 14px; } }

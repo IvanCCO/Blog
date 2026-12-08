@@ -15,6 +15,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${BASE_URL}/livros`,
+      priority: 0.7,
+    },
+    {
+      url: `${BASE_URL}/artigos`,
+      priority: 0.8,
+    },
+    {
       url: `${BASE_URL}/world`,
       lastModified: new Date("2025-01-23T23:38:14+00:00"),
       priority: 0.8,

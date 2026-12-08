@@ -2,45 +2,19 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
-import type { Post } from "@/.contentlayer/generated";
-import { FiArrowUpRight, FiGithub, FiInstagram, FiLinkedin, FiYoutube } from "react-icons/fi";
-import { HorizontalShelf } from "@/components/HorizontalShelf";
-import { books, socialLinks, timeline } from "./_data/profile";
+import { PostCard, type PostCardData } from "@/components/PostCard";
+import { FiGithub, FiInstagram, FiLinkedin, FiYoutube } from "react-icons/fi";
+import { BookCard } from "@/components/BookCard";
+import { brioLink, socialLinks, timeline } from "./_data/profile";
+import { books } from "./_data/books";
+import { MusicCard } from "@/components/MusicCard/MusicCard";
+import { HoverPreviewLink } from "@/components/ui/hover-preview";
 import portrait from "@/public/myself.jpg";
 import styles from "./Home.module.css";
 
-export type HomePost = Pick<Post, "_id" | "title" | "description" | "tag" | "createdAt" | "url" | "imageUrl" | "imageAlt">;
+export type HomePost = PostCardData;
 type HomeProps = { postsListData: HomePost[] };
 const socialIcons = [FiGithub, FiLinkedin, FiInstagram, FiYoutube];
-
-function PostCover({ post, index }: { post: HomePost; index: number }) {
-  const [failed, setFailed] = useState(false);
-  const localImage = post.imageUrl.startsWith("/internal_posts/");
-  return (
-    <div className={styles.postCover}>
-      {localImage && !failed ? (
-        <Image src={post.imageUrl} alt={post.imageAlt || ""} fill sizes="220px" style={{ objectFit: "cover" }} onError={() => setFailed(true)} />
-      ) : (
-        <div className={styles.postPlaceholder} aria-hidden="true">
-          <span>{post.tag}</span>
-          <span className={styles.postNumber}>{String(index + 1).padStart(2, "0")}</span>
-        </div>
-      )}
-    </div>
-  );
-}
-
-function BookCover({ title, cover }: { title: string; cover: string }) {
-  const [failed, setFailed] = useState(false);
-  return (
-    <div className={styles.bookCover}>
-      {failed ? <span className={styles.bookFallback}>{title}</span> : (
-        <Image src={`https://m.media-amazon.com/images/I/${cover}`} alt={`Capa de ${title}`} fill sizes="128px" unoptimized style={{ objectFit: "contain", objectPosition: "left bottom" }} onError={() => setFailed(true)} />
-      )}
-    </div>
-  );
-}
 
 export default function Home({ postsListData }: HomeProps) {
   return (
@@ -50,12 +24,12 @@ export default function Home({ postsListData }: HomeProps) {
           <Image src={portrait} alt="Ivan Freire" width={64} height={64} priority className={styles.avatar} />
           <div className={styles.identity}>
             <h1 id="intro-title">Ivan Freire</h1>
-            <p className={styles.subtitle} data-typography-subtitle>Entre diversas contradições, curiosidade, enquadramentos e felicidade</p>
+            <p className={styles.subtitle} data-typography-subtitle>Entre diversas contradições, curiosidades e enquadramentos</p>
           </div>
+          <div className={styles.music}><MusicCard /></div>
         </div>
         <div className={styles.bio}>
-          <p>Gosto de construir coisas, entender como elas funcionam e compartilhar o que aprendo pelo caminho. Trabalho com desenvolvimento backend e transformo algumas das minhas ideias em projetos próprios.</p>
-          <p>Este é meu cantinho na internet. Aqui escrevo sobre tecnologia, livros e escolhas — e sobre as experiências que vão mudando meu jeito de ver o mundo.</p>
+          <p>Brasileiro, Paulista e Santa Cecílier (e isso já diz muito). Amo construir coisas novas, resolver problemas reais e, principalmente, aprender. Hoje, como CTO da <HoverPreviewLink href={brioLink.href} preview={brioLink.preview} target="_blank" rel="noopener noreferrer">{brioLink.text}</HoverPreviewLink>, ajudo a transformar a forma como crianças aprendem.</p>
         </div>
         <div className={styles.socials} aria-label="Redes sociais">
           {socialLinks.map((social, index) => {
@@ -70,43 +44,49 @@ export default function Home({ postsListData }: HomeProps) {
         </div>
       </section>
 
-      <section className={styles.journey} id="trajetoria" aria-labelledby="journey-title">
-        <h2 id="journey-title">Pelo caminho</h2>
+      <section className={styles.journey} id="trajetoria" aria-label="Trajetória">
         <ol className={styles.timeline}>
-          {timeline.map((entry) => (
-            <li key={`${entry.year}-${entry.title}`}>
-              <span className={styles.timelineDot} aria-hidden="true" />
-              <span className={styles.year}>{entry.year}</span>
-              <div>
-                <h3><a href={entry.href} target="_blank" rel="noopener noreferrer">{entry.title}<FiArrowUpRight size={13} aria-label="Abre em nova aba" /></a></h3>
-                <p className={styles.role}>{entry.role}</p>
-                <p className={styles.timelineDescription}>{entry.description}</p>
+          {timeline.map(entry => (
+            <li key={entry.year}>
+              <time className={styles.year} dateTime={entry.year}>{entry.year}</time>
+              <div className={styles.timelineText}>
+                {entry.paragraphs.map((parts, index) => (
+                  <p key={index}>
+                    {parts.map((part, partIndex) => part.href && part.preview ? (
+                      <HoverPreviewLink key={partIndex} href={part.href} preview={part.preview} target="_blank" rel="noopener noreferrer">{part.text}</HoverPreviewLink>
+                    ) : part.href ? (
+                      <a key={partIndex} href={part.href} target="_blank" rel="noopener noreferrer">{part.text}</a>
+                    ) : part.text)}
+                  </p>
+                ))}
               </div>
             </li>
           ))}
         </ol>
       </section>
 
-      <HorizontalShelf id="artigos" title="Escritos" description="Ideias, descobertas e algumas reflexões.">
-        {postsListData.map((post, index) => (
-          <Link href={post.url} key={post._id} className={styles.postCard}>
-            <PostCover post={post} index={index} />
-            <h3>{post.title}</h3>
-            <p data-typography-subtitle>{post.description}</p>
-          </Link>
-        ))}
+      <section id="artigos" className={styles.section} aria-labelledby="artigos-title">
+        <div className={styles.sectionHeading}>
+          <div><h2 id="artigos-title">Anotações</h2><p>Ideias, descobertas e algumas reflexões.</p></div>
+          <Link href="/artigos" className={styles.more} aria-label="Mais anotações: abrir todas as anotações">Mais</Link>
+        </div>
+        <div className={styles.postsGrid}>
+          {postsListData.slice(0, 3).map((post, index) => (
+            <PostCard key={post._id} post={post} index={index} />
+          ))}
         {postsListData.length === 0 && <p className={styles.empty}>Novos textos em breve.</p>}
-      </HorizontalShelf>
+        </div>
+      </section>
 
-      <HorizontalShelf id="livros" title="Na estante" description="Livros que me acompanham e deixam alguma coisa.">
-        {books.map(book => (
-          <a key={book.title} href={book.href} target="_blank" rel="noopener noreferrer sponsored" className={styles.bookCard} aria-label={`${book.title}, de ${book.author} — ver na Amazon (nova aba)`}>
-            <BookCover title={book.title} cover={book.cover} />
-            <h3>{book.title}</h3>
-            <p>{book.author}</p>
-          </a>
-        ))}
-      </HorizontalShelf>
+      <section id="livros" className={styles.section} aria-labelledby="livros-title">
+        <div className={styles.sectionHeading}>
+          <div><h2 id="livros-title">Biblioteca</h2><p>Livros que me acompanham e deixam alguma coisa.</p></div>
+          <Link href="/livros" className={styles.more} aria-label="Mais livros: abrir a biblioteca completa">Mais</Link>
+        </div>
+        <div className={styles.booksGrid}>
+          {books.slice(0, 4).map(book => <BookCard key={book.id} book={book} />)}
+        </div>
+      </section>
 
       <footer className={styles.footer}>
         <span>Feito com curiosidade, por Ivan Freire.</span>

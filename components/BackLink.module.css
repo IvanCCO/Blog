@@ -1,0 +1,2 @@
+.back { display: inline-flex; align-items: center; gap: 8px; color: var(--chakra-colors-text-secondary); font-size: var(--chakra-fontSizes-caption); text-decoration: none; }
+.back:focus-visible { outline: 2px solid #bca6d6; outline-offset: 5px; }
