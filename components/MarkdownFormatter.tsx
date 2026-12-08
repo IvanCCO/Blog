@@ -16,11 +16,21 @@ import {
   AspectRatio,
 } from "@chakra-ui/react";
 import Markdown from "react-markdown";
-import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
+import { PrismLight as SyntaxHighlighter } from "react-syntax-highlighter";
+import tsx from "react-syntax-highlighter/dist/esm/languages/prism/tsx";
+import typescript from "react-syntax-highlighter/dist/esm/languages/prism/typescript";
+import javascript from "react-syntax-highlighter/dist/esm/languages/prism/javascript";
+import python from "react-syntax-highlighter/dist/esm/languages/prism/python";
+import bash from "react-syntax-highlighter/dist/esm/languages/prism/bash";
+import json from "react-syntax-highlighter/dist/esm/languages/prism/json";
+import css from "react-syntax-highlighter/dist/esm/languages/prism/css";
 import { gruvboxDark } from "react-syntax-highlighter/dist/esm/styles/prism";
 import remarkGfm from "remark-gfm";
 import remarkCallout from "@r4ai/remark-callout"
 import remarkToc from "remark-toc";
+
+// Só as linguagens que um post pode usar; o Prism completo pesa ~275 KB e nenhum post usa blocos de código hoje.
+for (const [name, language] of Object.entries({ tsx, typescript, javascript, python, bash, json, css })) SyntaxHighlighter.registerLanguage(name, language);
 
 const YOUTUBE_URL = "https://www.youtube.com"
 

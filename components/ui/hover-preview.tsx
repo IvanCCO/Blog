@@ -1,9 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useId, useState, type ComponentPropsWithoutRef, type CSSProperties } from "react";
-import { Popover, PopoverBody, PopoverContent, PopoverTrigger, Portal } from "@chakra-ui/react";
-import { useReducedMotion } from "framer-motion";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ComponentPropsWithoutRef, type CSSProperties } from "react";
+import { createPortal } from "react-dom";
 import styles from "./hover-preview.module.css";
 
 export type LinkPreviewData = {
@@ -23,66 +22,103 @@ type HoverPreviewLinkProps = ComponentPropsWithoutRef<"a"> & {
   variant?: "accent" | "ghost";
 };
 
+const OPEN_DELAY = 250;
+const CLOSE_DELAY = 150;
+const EXIT_MS = 100;
+const GAP = 10;
+const MARGIN = 16;
+
+type Position = { left: number; top: number; width: number; below: boolean };
+
+/**
+ * Preview ao passar o mouse (ou focar) no link. Sem Chakra/framer-motion: só React + CSS,
+ * para não carregar esse peso nas páginas que não precisam dele.
+ */
 export function HoverPreviewLink({ href, preview, variant = "accent", children, className, style, ...props }: HoverPreviewLinkProps) {
-  const reducedMotion = useReducedMotion();
   const previewId = useId();
+  const contentId = `popover-content-${previewId}`;
+  const anchorRef = useRef<HTMLAnchorElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const [failedImage, setFailedImage] = useState<string>();
-  const [isOpen, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const [shown, setShown] = useState(false);
+  const [pos, setPos] = useState<Position | null>(null);
+
+  const clear = () => { if (timer.current) clearTimeout(timer.current); };
+  const open = useCallback((delay: number) => {
+    clear();
+    timer.current = setTimeout(() => { setMounted(true); }, delay);
+  }, []);
+  const close = useCallback((delay: number) => {
+    clear();
+    timer.current = setTimeout(() => {
+      setShown(false);
+      timer.current = setTimeout(() => { setMounted(false); setPos(null); }, EXIT_MS);
+    }, delay);
+  }, []);
+
+  // Posiciona acima do link (ou abaixo, se não couber), sempre dentro da tela.
+  useLayoutEffect(() => {
+    if (!mounted) return;
+    const anchor = anchorRef.current;
+    const card = cardRef.current;
+    if (!anchor || !card) return;
+    const rect = anchor.getBoundingClientRect();
+    const width = Math.min(300, window.innerWidth - MARGIN * 2);
+    const left = Math.min(Math.max(rect.left + rect.width / 2 - width / 2, MARGIN), window.innerWidth - MARGIN - width);
+    const below = rect.top - GAP - card.offsetHeight < 8;
+    setPos({ left, width, below, top: below ? rect.bottom + GAP : rect.top - GAP - card.offsetHeight });
+    const frame = requestAnimationFrame(() => setShown(true));
+    return () => cancelAnimationFrame(frame);
+  }, [mounted]);
 
   useEffect(() => {
-    if (!isOpen) return;
-    const dismiss = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+    if (!mounted) return;
+    const dismiss = () => close(0);
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") dismiss(); };
+    document.addEventListener("keydown", onKey);
+    window.addEventListener("scroll", dismiss, { passive: true });
+    window.addEventListener("resize", dismiss);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      window.removeEventListener("scroll", dismiss);
+      window.removeEventListener("resize", dismiss);
     };
-    document.addEventListener("keydown", dismiss);
-    return () => document.removeEventListener("keydown", dismiss);
-  }, [isOpen]);
+  }, [mounted, close]);
+
+  useEffect(() => clear, []);
 
   return (
-    <Popover
-      id={previewId}
-      isOpen={isOpen}
-      onOpen={() => setOpen(true)}
-      onClose={() => setOpen(false)}
-      trigger="hover"
-      placement="top"
-      gutter={10}
-      openDelay={250}
-      closeDelay={150}
-      isLazy
-      autoFocus={false}
-      returnFocusOnClose={false}
-      preventOverflow
-    >
-      <PopoverTrigger>
-        <a
-          {...props}
-          href={href}
-          aria-describedby={[props["aria-describedby"], `popover-content-${previewId}`].filter(Boolean).join(" ")}
-          rel={props.rel ?? (props.target === "_blank" ? "noopener noreferrer" : undefined)}
-          className={[styles.link, variant === "ghost" && styles.ghost, className].filter(Boolean).join(" ")}
-          style={{ "--link-accent": preview.color ?? "var(--chakra-colors-text-link)", ...style } as CSSProperties}
-        >
-          {preview.icon && <Image className={styles.icon} src={preview.icon} width={19} height={19} alt="" />}
-          <span className={styles.label}>{children}</span>
-        </a>
-      </PopoverTrigger>
-      <Portal>
-        <PopoverContent
-          className={styles.card}
-          width="min(300px, calc(100vw - 32px))"
-          bg="#211d29"
-          borderColor="#ffffff18"
-          borderRadius="8px"
-          overflow="hidden"
-          boxShadow="0 12px 32px #00000040"
-          _focus={{ boxShadow: "0 12px 32px #00000040" }}
-          motionProps={{
-            variants: {
-              enter: { opacity: 1, y: 0, transition: { duration: reducedMotion ? 0 : 0.15, ease: "easeOut" } },
-              exit: { opacity: 0, y: reducedMotion ? 0 : 4, transition: { duration: reducedMotion ? 0 : 0.1 } },
-            },
-          }}
+    <>
+      <a
+        {...props}
+        ref={anchorRef}
+        href={href}
+        aria-haspopup="dialog"
+        aria-expanded={mounted && shown}
+        aria-describedby={[props["aria-describedby"], mounted ? contentId : undefined].filter(Boolean).join(" ") || undefined}
+        rel={props.rel ?? (props.target === "_blank" ? "noopener noreferrer" : undefined)}
+        className={[styles.link, variant === "ghost" && styles.ghost, className].filter(Boolean).join(" ")}
+        style={{ "--link-accent": preview.color ?? "var(--chakra-colors-text-link)", ...style } as CSSProperties}
+        onMouseEnter={() => open(OPEN_DELAY)}
+        onMouseLeave={() => close(CLOSE_DELAY)}
+        onFocus={() => open(0)}
+        onBlur={() => close(0)}
+      >
+        {preview.icon && <Image className={styles.icon} src={preview.icon} width={19} height={19} alt="" />}
+        <span className={styles.label}>{children}</span>
+      </a>
+      {mounted && createPortal(
+        <div
+          ref={cardRef}
+          id={contentId}
+          role="dialog"
+          className={`${styles.card} ${shown ? styles.cardShown : ""}`}
+          data-below={pos?.below ? "" : undefined}
+          style={{ left: pos?.left ?? 0, top: pos?.top ?? 0, width: pos?.width ?? 300, visibility: pos ? "visible" : "hidden" }}
+          onMouseEnter={() => open(0)}
+          onMouseLeave={() => close(CLOSE_DELAY)}
         >
           {preview.video ? (
             <div className={styles.image}>
@@ -107,12 +143,13 @@ export function HoverPreviewLink({ href, preview, variant = "accent", children, 
               />
             </div>
           )}
-          <PopoverBody padding="16px">
+          <div className={styles.body}>
             <span className={styles.title}>{preview.title}</span>
             <p className={styles.description}>{preview.description}</p>
-          </PopoverBody>
-        </PopoverContent>
-      </Portal>
-    </Popover>
+          </div>
+        </div>,
+        document.body,
+      )}
+    </>
   );
 }

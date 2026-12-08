@@ -44,7 +44,7 @@ export function DreamLink({ href, children }: { href: string; children: string }
   let letterIndex = 0;
 
   return (
-    <Link href={href} className={styles.link} aria-label={children}>
+    <Link href={href} prefetch={false} className={styles.link} aria-label={children}>
       <Globe className={styles.globe} size={20} />
       <span className={styles.text} aria-hidden="true">
         {words.map((word, w) => (

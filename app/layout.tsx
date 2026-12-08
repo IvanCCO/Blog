@@ -1,4 +1,3 @@
-import { Providers } from "./providers";
 import "./globals.css";
 import { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/react";
@@ -85,10 +84,8 @@ export default function RootLayout({
         }}
       />
       <body className={`${lora.variable} bg-he-background`}>
-        <Providers>
-          <Header />
-          {children}
-        </Providers>
+        <Header />
+        {children}
         <Analytics />
       </body>
     </html>

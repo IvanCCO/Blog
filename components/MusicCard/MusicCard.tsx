@@ -34,6 +34,9 @@ export function MusicCard() {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [changing, setChanging] = useState(false);
+  // O script do YouTube (~1 MB) só é baixado na primeira intenção de tocar, não no carregamento da página.
+  const [armed, setArmed] = useState(false);
+  const arm = useCallback(() => setArmed(true), []);
   const [palettes, setPalettes] = useState<Record<string, [string, string]>>({});
   const hostRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<YTPlayer | null>(null);
@@ -54,11 +57,12 @@ export function MusicCard() {
   const track = tracks[index];
   const [c1, c2] = palettes[track.id] ?? fallback;
 
+  // Só a capa da vez ganha a paleta no carregamento; as demais (e suas imagens) só depois da primeira interação.
   useEffect(() => {
-    tracks.forEach(t => {
+    (armed ? tracks : tracks.slice(0, 1)).forEach(t => {
       extractPalette(thumb(t)).then(p => setPalettes(prev => ({ ...prev, [t.id]: p }))).catch(() => {});
     });
-  }, []);
+  }, [armed]);
 
   const nextIndex = (from: number) => {
     // Depois de uma música escondida, a rotação continua de onde estava.
@@ -125,6 +129,7 @@ export function MusicCard() {
   };
 
   useEffect(() => {
+    if (!armed) return;
     const w = window as YTWindow;
     let cancelled = false;
     const create = () => {
@@ -170,12 +175,13 @@ export function MusicCard() {
       try { playerRef.current?.destroy?.(); } catch {}
       playerRef.current = null;
     };
-  }, []);
+  }, [armed]);
 
   useEffect(() => setNowPlaying({ id: track.id, playing }), [track.id, playing]);
   useEffect(() => () => setNowPlaying({ id: null, playing: false }), []);
 
   useEffect(() => onPlayRequest(videoId => {
+    setArmed(true);
     const i = tracks.findIndex(t => t.id === videoId);
     if (i < 0) return;
     if (!readyRef.current) {
@@ -190,6 +196,7 @@ export function MusicCard() {
   }), []);
 
   const toggle = useCallback(() => {
+    setArmed(true);
     const player = playerRef.current;
     if (!player || !readyRef.current) {
       // Player ainda carregando: toca assim que ficar pronto.
@@ -211,6 +218,7 @@ export function MusicCard() {
   }, [playing]);
 
   const next = () => {
+    setArmed(true);
     const i = nextIndex(indexRef.current);
     if (!readyRef.current) {
       // Player ainda carregando: só troca a faixa e toca quando ficar pronto.
@@ -225,6 +233,8 @@ export function MusicCard() {
 
   return (
     <div
+      onPointerEnter={arm}
+      onFocusCapture={arm}
       className={`${styles.root} ${playing ? styles.playing : ""} ${changing ? styles.changing : ""}`}
       style={{ "--c1": c1, "--c2": c2 } as React.CSSProperties}
     >

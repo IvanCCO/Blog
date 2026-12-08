@@ -14,7 +14,6 @@ export function LabGallery({ items }: { items: LabItem[] }) {
             <Image
               src={item.image}
               alt={item.alt}
-              unoptimized
               sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 1168px) calc((100vw - 68px) / 2), 550px"
               className={`${styles.image} ${item.phoneFrame ? styles.phoneImage : ""}`}
             />

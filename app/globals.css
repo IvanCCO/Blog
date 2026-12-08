@@ -2,6 +2,25 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Tokens do tema (antes injetados em runtime pelo ChakraProvider); fixos aqui para as páginas que não carregam o Chakra. */
+:root {
+  --chakra-colors-text-primary: #eee9f3;
+  --chakra-colors-text-reading: #c8c1d0;
+  --chakra-colors-text-secondary: #afa6ba;
+  --chakra-colors-text-link: #e9def4;
+  --chakra-fontSizes-article: 1.125rem;
+  --chakra-fontSizes-bookAuthor: 0.8125rem;
+  --chakra-fontSizes-caption: 0.875rem;
+  --chakra-fontSizes-cardDescription: 0.9375rem;
+  --chakra-fontSizes-cardTitle: 1rem;
+  --chakra-fontSizes-md: 1rem;
+  --chakra-fontSizes-pageTitle: clamp(1.75rem, 2.5vw, 2.25rem);
+  --chakra-lineHeights-reading: 1.75;
+  --chakra-space-readingGroup: 2.625rem;
+  --chakra-space-readingParagraph: 0.875rem;
+}
+body { font-family: Georgia, "Times New Roman", serif; color: rgba(255, 255, 255, 0.92); }
+
 .link-color {
   padding: 2px 1px 1px;
   cursor: pointer;
@@ -337,7 +356,7 @@ body::before {
   inset: 0;
   width: 100%;
   height: 100%;
-  background-image: url("https://hex.tech/images/bkg-noise.webp");
+  background-image: url("/grain.webp");
   background-repeat: repeat;
   background-size: 200px 200px;
   pointer-events: none;
