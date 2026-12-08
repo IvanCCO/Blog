@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { BackLink } from "../BackLink";
 import { usePathname } from "next/navigation";
 
 export default function Header() {
@@ -9,7 +9,7 @@ export default function Header() {
 
   return (
     <header className="site-header">
-      <Link href="/" className="font-heading">Voltar</Link>
+      <BackLink href="/" />
     </header>
   );
 }

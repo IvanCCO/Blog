@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useId, useState, type ComponentPropsWithoutRef } from "react";
+import { useEffect, useId, useState, type ComponentPropsWithoutRef, type CSSProperties } from "react";
 import { Popover, PopoverBody, PopoverContent, PopoverTrigger, Portal } from "@chakra-ui/react";
 import { useReducedMotion } from "framer-motion";
 import styles from "./hover-preview.module.css";
@@ -10,6 +10,8 @@ export type LinkPreviewData = {
   title: string;
   description: string;
   image?: string;
+  icon?: string;
+  color?: string;
 };
 
 type HoverPreviewLinkProps = ComponentPropsWithoutRef<"a"> & {
@@ -17,15 +19,27 @@ type HoverPreviewLinkProps = ComponentPropsWithoutRef<"a"> & {
   preview: LinkPreviewData;
 };
 
-export function HoverPreviewLink({ href, preview, children, className, ...props }: HoverPreviewLinkProps) {
+export function HoverPreviewLink({ href, preview, children, className, style, ...props }: HoverPreviewLinkProps) {
   const reducedMotion = useReducedMotion();
   const previewId = useId();
   const [failedImage, setFailedImage] = useState<string>();
-  const domain = /^https?:\/\//.test(href) ? new URL(href).hostname.replace(/^www\./, "") : href;
+  const [isOpen, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const dismiss = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", dismiss);
+    return () => document.removeEventListener("keydown", dismiss);
+  }, [isOpen]);
 
   return (
     <Popover
       id={previewId}
+      isOpen={isOpen}
+      onOpen={() => setOpen(true)}
+      onClose={() => setOpen(false)}
       trigger="hover"
       placement="top"
       gutter={10}
@@ -43,8 +57,10 @@ export function HoverPreviewLink({ href, preview, children, className, ...props 
           aria-describedby={[props["aria-describedby"], `popover-content-${previewId}`].filter(Boolean).join(" ")}
           rel={props.rel ?? (props.target === "_blank" ? "noopener noreferrer" : undefined)}
           className={[styles.link, className].filter(Boolean).join(" ")}
+          style={{ "--link-accent": preview.color ?? "var(--chakra-colors-text-link)", ...style } as CSSProperties}
         >
-          {children}
+          {preview.icon && <Image className={styles.icon} src={preview.icon} width={19} height={19} alt="" />}
+          <span className={styles.label}>{children}</span>
         </a>
       </PopoverTrigger>
       <Portal>
@@ -78,7 +94,6 @@ export function HoverPreviewLink({ href, preview, children, className, ...props 
           <PopoverBody padding="16px">
             <span className={styles.title}>{preview.title}</span>
             <p className={styles.description}>{preview.description}</p>
-            <span className={styles.domain}>{domain}</span>
           </PopoverBody>
         </PopoverContent>
       </Portal>

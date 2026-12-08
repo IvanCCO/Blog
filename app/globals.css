@@ -383,7 +383,7 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading), Georgia, serif; }
 [data-typography-subtitle] { font-family: var(--font-heading), Georgia, serif; font-style: normal; font-weight: 400; }
 pre, code, pre code, pre code span { font-family: Georgia, "Times New Roman", serif !important; }
 .site-header { position: relative; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 20px; width: min(100% - 40px, 760px); margin: 0 auto; padding: 25px 0; color: #d8d1e0; }
-.site-header > a { font-size: 17px; }
+
 .site-header nav { display: flex; gap: 20px; color: #a69bad; font-size: 13px; }
 .site-header a:focus-visible { outline: 2px solid #bca6d6; outline-offset: 5px; }
 @media (max-width: 480px) { .site-header { gap: 10px; } .site-header nav { gap: 12px; font-size: 12px; } .site-header > a { font-size: 14px; } }

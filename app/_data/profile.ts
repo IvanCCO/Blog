@@ -17,12 +17,12 @@ export const timeline: TimelineYear[] = [
     paragraphs: [
       [
         { text: "Criei o " },
-        { text: "KindleTwoNotion", href: "https://kindletwonotion.com", preview: { title: "KindleTwoNotion", description: "Destaques e anotações do Kindle organizados no Notion.", image: "/previews/kindletwonotion.png" } },
+        { text: "KindleTwoNotion", href: "https://kindletwonotion.com", preview: { title: "KindleTwoNotion", description: "Destaques e anotações do Kindle organizados no Notion.", image: "/previews/kindletwonotion.png", icon: "/previews/kindletwonotion-icon.jpg", color: "#e9b977" } },
         { text: " para levar meus destaques e anotações do Kindle ao Notion." },
       ],
       [
         { text: "Na faculdade, participei do " },
-        { text: "South’s Eagles", href: "https://github.com/orgs/South-s-Eagles/repositories", preview: { title: "South’s Eagles", description: "Repositórios do projeto que conecta sensores e dados para acompanhar níveis de estresse." } },
+        { text: "South’s Eagles", href: "https://github.com/orgs/South-s-Eagles/repositories", preview: { title: "South’s Eagles", color: "#9dd6bd", description: "Repositórios do projeto que conecta sensores e dados para acompanhar níveis de estresse." } },
         { text: ", conectando sensores e dados para acompanhar níveis de estresse." },
       ],
     ],
@@ -32,7 +32,7 @@ export const timeline: TimelineYear[] = [
     paragraphs: [
       [
         { text: "Comecei a trabalhar com desenvolvimento backend no " },
-        { text: "C6 Bank", href: "https://c6bank.com", preview: { title: "C6 Bank", description: "Onde trabalhei com desenvolvimento backend, sistemas financeiros e integrações." } },
+        { text: "C6 Bank", href: "https://c6bank.com", preview: { title: "C6 Bank", color: "#bda8eb", description: "Onde trabalhei com desenvolvimento backend, sistemas financeiros e integrações." } },
         { text: ", criando sistemas financeiros e integrações." },
       ],
     ],
@@ -42,9 +42,9 @@ export const timeline: TimelineYear[] = [
     paragraphs: [
       [
         { text: "Entrei na faculdade e comecei a construir projetos como o " },
-        { text: "Point", href: "https://youtu.be/gsrfYBNBXMc?t=86", preview: { title: "Point", description: "Assista à apresentação do projeto no YouTube." } },
+        { text: "Point", href: "https://youtu.be/gsrfYBNBXMc?t=86", preview: { title: "Point", color: "#f0a8ac", description: "Assista à apresentação do projeto no YouTube." } },
         { text: " e o " },
-        { text: "Start Travel", href: "https://github.com/IvanCCO/StarTravel", preview: { title: "Start Travel", description: "Código do projeto que comecei a construir na faculdade." } },
+        { text: "Start Travel", href: "https://github.com/IvanCCO/StarTravel", preview: { title: "Start Travel", color: "#92cddd", description: "Código do projeto que comecei a construir na faculdade." } },
         { text: "." },
       ],
     ],

@@ -1,10 +1,15 @@
-.link {
-  color: var(--chakra-colors-text-link);
-  text-decoration: underline;
-  text-decoration-color: #a48ab8;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+a.link.link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--link-accent);
+  text-decoration: none;
+  white-space: nowrap;
 }
+
+.icon { display: inline-block; align-self: center; border-radius: 3px; transform: translateY(1px); }
+.label { position: relative; }
+.label::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 100% 3px 100% 3px; background: currentColor; transform: rotate(-1deg); transform-origin: left center; transition: transform 160ms ease-out; }
 
 .link:focus-visible {
   outline: 2px solid #bca6d6;
@@ -13,12 +18,14 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .link:hover { text-decoration-color: currentColor; }
+  a.link.link:hover { color: var(--link-accent); }
+  .link:hover .label::after { transform: rotate(0); }
 }
+
+@media (prefers-reduced-motion: reduce) { .label::after { transition: none; } }
 
 .card { font-family: Georgia, "Times New Roman", serif; }
 .image { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #25202e; border-bottom: 1px solid #ffffff12; }
 .image img { object-fit: cover; }
 .title { display: block; font-family: var(--font-heading), Georgia, serif; font-size: var(--chakra-fontSizes-cardTitle); font-weight: 500; line-height: 1.5; color: var(--chakra-colors-text-primary); }
 .description { margin-top: 6px; font-size: var(--chakra-fontSizes-caption); line-height: 1.6; color: var(--chakra-colors-text-reading); }
-.domain { display: block; margin-top: 12px; font-size: var(--chakra-fontSizes-bookAuthor); line-height: 1.5; color: var(--chakra-colors-text-secondary); overflow-wrap: anywhere; }
