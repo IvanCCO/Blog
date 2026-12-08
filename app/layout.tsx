@@ -1,7 +1,6 @@
 import { Providers } from "./providers";
 import "./globals.css";
 import { Metadata, Viewport } from "next";
-import { formatUrlDefault } from "./_lib/formatUrl";
 import { Analytics } from "@vercel/analytics/react";
 import { Blog, WithContext } from "schema-dts";
 import Script from "next/script";
@@ -23,14 +22,13 @@ export const metadata: Metadata = {
     title: "Ivan Freire",
     description:
       "Nesse blog compartilho Minha jornada, vivências, derrotas, vitórias e desafios.",
-    images: formatUrlDefault("logo-taxco.png"),
-    type: "article",
+    type: "website",
   },
   twitter: {
     title: "Ivan Freire",
     description:
       "Nesse blog compartilho Minha jornada, vivências, derrotas, vitórias e desafios.",
-    images: formatUrlDefault("logo-taxco.png"),
+    card: "summary_large_image",
   },
   alternates: {
     canonical: "https://www.ivanfreire.me"
