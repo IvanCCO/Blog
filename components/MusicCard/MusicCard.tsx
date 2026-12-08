@@ -158,7 +158,7 @@ export function MusicCard() {
       if (fadeRef.current) clearInterval(fadeRef.current);
       if (swapRef.current) clearTimeout(swapRef.current);
       readyRef.current = false;
-      playerRef.current?.destroy?.();
+      try { playerRef.current?.destroy?.(); } catch {}
       playerRef.current = null;
     };
   }, []);

@@ -5,7 +5,6 @@ import Footer from "../../../components/Footer";
 import MarkdownFormatter from "../../../components/MarkdownFormatter";
 
 import { Box, Skeleton, SkeletonCircle, SkeletonText } from "@chakra-ui/react";
-import ProgressBar from "../../../components/ProgressBar";
 import { ImageBlock } from "./ImageBlock";
 import { ProfileRow } from "./ProfileRow";
 import { Post as PostType } from 'contentlayer/generated'
@@ -30,7 +29,6 @@ export default function Post({ postData }: PostProps) {
   const PostPage: React.FC = () => {
     return (
       <>
-        <ProgressBar />
         <main className={styles.article}>
           <div className="space-y-4">
             {article ? (

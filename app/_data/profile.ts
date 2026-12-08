@@ -50,3 +50,15 @@ export const timeline: TimelineYear[] = [
     ],
   },
 ];
+
+export const brioLink = {
+  text: "Brio",
+  href: "https://brioeducacional.com.br",
+  preview: {
+    title: "Brio Educação",
+    description: "Plataforma educacional com aprendizagem personalizada, BNCC e gamificação para escolas e famílias.",
+    image: "/previews/brio.png",
+    icon: "/previews/brio-icon.png",
+    color: "#6ea0ff",
+  } satisfies LinkPreviewData,
+};

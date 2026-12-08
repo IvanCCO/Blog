@@ -5,4 +5,3 @@
 .card h3 { font-size: 17px; font-weight: 500; line-height: 1.45; margin-top: 0; }
 .card > p { font-weight: 400; color: var(--chakra-colors-text-secondary); font-size: var(--chakra-fontSizes-cardDescription); line-height: 1.6; margin-top: 8px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .card:focus-visible { outline: 2px solid #bca6d6; outline-offset: 5px; border-radius: 3px; }
-@media (hover: hover) and (pointer: fine) { .card:hover h3 { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #a48ab8; } }

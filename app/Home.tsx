@@ -5,7 +5,7 @@ import Link from "next/link";
 import { PostCard, type PostCardData } from "@/components/PostCard";
 import { FiGithub, FiInstagram, FiLinkedin, FiYoutube } from "react-icons/fi";
 import { BookCard } from "@/components/BookCard";
-import { socialLinks, timeline } from "./_data/profile";
+import { brioLink, socialLinks, timeline } from "./_data/profile";
 import { books } from "./_data/books";
 import { MusicCard } from "@/components/MusicCard/MusicCard";
 import { HoverPreviewLink } from "@/components/ui/hover-preview";
@@ -29,7 +29,7 @@ export default function Home({ postsListData }: HomeProps) {
           <div className={styles.music}><MusicCard /></div>
         </div>
         <div className={styles.bio}>
-          <p>Brasileiro, Paulista e Santa Cecílier (e isso já diz muito). Amo construir coisas novas, resolver problemas reais e, principalmente, aprender. Hoje, como CTO da BRIO, ajudo a transformar a forma como crianças aprendem.</p>
+          <p>Brasileiro, Paulista e Santa Cecílier (e isso já diz muito). Amo construir coisas novas, resolver problemas reais e, principalmente, aprender. Hoje, como CTO da <HoverPreviewLink href={brioLink.href} preview={brioLink.preview} target="_blank" rel="noopener noreferrer">{brioLink.text}</HoverPreviewLink>, ajudo a transformar a forma como crianças aprendem.</p>
         </div>
         <div className={styles.socials} aria-label="Redes sociais">
           {socialLinks.map((social, index) => {

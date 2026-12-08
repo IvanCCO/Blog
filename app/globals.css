@@ -57,17 +57,6 @@ h4::selection {
   }
 }
 
-/* Barra de progressão dos artigos */
-.progress-bar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 10px;
-  background: #F09394;
-  transform-origin: 0%;
-  z-index: 999;
-}
 
 /* TODO: Ver se tira o before e after pq ta tendo um pequeno bug */
 .gradient::before,
@@ -237,18 +226,26 @@ h6 {
   font-family: var(--font-heading), Georgia, serif;
 }
 
-::-webkit-scrollbar {
-  width: 4px;
-}
+/* Scroll invisível em todos os navegadores (a rolagem continua funcionando). */
+html { scrollbar-width: none; -ms-overflow-style: none; }
+::-webkit-scrollbar { display: none; width: 0; height: 0; }
 
-::-webkit-scrollbar-track {
-  background: #16141c;
+/* Sublinhado "caneta": desenhado da esquerda para a direita no hover, com cor sorteada (usePenColor). */
+.pen-underline {
+  background-image: linear-gradient(var(--pen, #e9b977), var(--pen, #e9b977));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 2px;
+  padding-bottom: 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 120ms ease-out, color 120ms ease-out;
 }
-
-::-webkit-scrollbar-thumb {
-  background-color: #c2410c;
-  border-radius: 10px;
+@media (hover: hover) and (pointer: fine) {
+  [data-pen]:hover .pen-underline { background-size: 100% 2px; color: var(--pen); transition-duration: 240ms; transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
 }
+[data-pen]:focus-visible .pen-underline { background-size: 100% 2px; color: var(--pen); }
+@media (prefers-reduced-motion: reduce) { .pen-underline { transition: none; } }
 
 .formula-text {
   font-family: Georgia, "Times New Roman", serif;

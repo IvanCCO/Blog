@@ -1,4 +1,6 @@
 import styles from "./MarkdownFormatter.module.css";
+import { HoverPreviewLink } from "./ui/hover-preview";
+import { getLinkPreview } from "@/app/_data/links";
 import type { Root } from "mdast";
 import {
   Center,
@@ -118,6 +120,15 @@ export default function MarkdownFormatter({ text }: MarkdownText) {
                   />
                 </AspectRatio>
               </Center>
+            );
+          }
+
+          const preview = getLinkPreview(props.href);
+          if (props.href && preview) {
+            return (
+              <HoverPreviewLink href={props.href} preview={preview} target="_blank" rel="noopener noreferrer" style={{ whiteSpace: "normal" }}>
+                {props.children}
+              </HoverPreviewLink>
             );
           }
 
