@@ -24,7 +24,7 @@ export function PostCard({ post, index }: { post: PostCardData; index: number })
         )}
       </div>
       <h3>{post.title}</h3>
-      <p data-typography-subtitle>{post.description}</p>
+      <p>{post.description}</p>
     </Link>
   );
 }

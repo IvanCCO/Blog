@@ -1,0 +1,6 @@
+.article { position: relative; width: min(100% - 40px, 68ch); margin: 0 auto; padding: 56px 0 120px; font-size: var(--chakra-fontSizes-article); color: var(--chakra-colors-text-reading); }
+.title { color: var(--chakra-colors-text-primary); font-size: var(--chakra-fontSizes-pageTitle); font-weight: 500; line-height: 1.25; text-wrap: balance; }
+.subtitle { color: var(--chakra-colors-text-secondary); font-size: 18px; line-height: 1.6; }
+@media (max-width: 600px) { .article { padding-top: 32px; font-size: var(--chakra-fontSizes-md); } .subtitle { font-size: var(--chakra-fontSizes-md); } }
+
+.aboutBody { margin-top: 1.75em; }

@@ -17,7 +17,7 @@ export function ImageBlock({
         fallbackStrategy={"onError"}
         borderRadius="lg"
       />
-      <Text fontSize={"xs"} color={"GrayText"}>
+      <Text fontSize="caption" color="text.secondary" lineHeight={1.5}>
         @Bing: {imageAlt}
       </Text>
     </VStack>

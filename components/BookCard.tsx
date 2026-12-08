@@ -1,20 +1,15 @@
 "use client";
 
-import Image from "next/image";
-import { useState } from "react";
 import type { Book } from "@/app/_data/books";
+import { BookCover } from "./BookCover";
 import styles from "./BookCard.module.css";
 
-export function BookCard({ book }: { book: Book }) {
-  const [failedImage, setFailedImage] = useState<string | null>(null);
+export function BookCard({ book, headingLevel = 3, priority = false }: { book: Book; headingLevel?: 2 | 3; priority?: boolean }) {
+  const Heading = headingLevel === 2 ? "h2" : "h3";
   const content = (
     <>
-      <div className={styles.cover}>
-        {book.imageUrl && failedImage !== book.imageUrl ? (
-          <Image src={book.imageUrl} alt={`Capa de ${book.title}`} fill sizes="(max-width: 600px) 96px, 112px" unoptimized style={{ objectFit: "contain", objectPosition: "left bottom" }} onError={() => setFailedImage(book.imageUrl)} />
-        ) : <span className={styles.fallback}>{book.title}</span>}
-      </div>
-      <h3>{book.title}</h3>
+      <BookCover title={book.title} imageUrl={book.imageUrl} priority={priority} />
+      <Heading>{book.title}</Heading>
       <p>{book.author}</p>
     </>
   );

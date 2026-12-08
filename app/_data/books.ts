@@ -14,6 +14,96 @@ export type Book = {
 // Translated names of the same work are deduplicated; reading status is unknown.
 export const books: Book[] = [
   {
+    "id": "aprendizagem-autorregulada",
+    "title": "Aprendizagem Autorregulada",
+    "author": "Evely Boruchovitch; Maria Aparecida Mezzalira Gomes",
+    "imageUrl": "https://books.google.com/books/content?id=o9zODwAAQBAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
+    "href": null,
+    "sourceCommit": "user-request-2026-12-07",
+    "category": "Ideias e sociedade"
+  },
+  {
+    "id": "brasil-uma-biografia",
+    "title": "Brasil: uma biografia",
+    "author": "Lilia Moritz Schwarcz; Heloisa Murgel Starling",
+    "imageUrl": "https://covers.openlibrary.org/b/isbn/9788535925661-L.jpg",
+    "href": null,
+    "sourceCommit": "user-request-2026-12-07",
+    "category": "Ideias e sociedade"
+  },
+  {
+    "id": "a-interacao-da-cor",
+    "title": "A interação da cor",
+    "author": "Josef Albers",
+    "imageUrl": "/books/a-interacao-da-cor.png",
+    "href": null,
+    "sourceCommit": "user-request-2026-12-07",
+    "category": "Ideias e sociedade"
+  },
+  {
+    "id": "sidarta",
+    "title": "Sidarta",
+    "author": "Hermann Hesse",
+    "imageUrl": "https://www.record.com.br/cdn/shop/files/fbdf8b1edb916210d436ec54c5b3ca43.jpg?v=1795740250",
+    "href": null,
+    "sourceCommit": "user-request-2026-12-07",
+    "category": "Literatura"
+  },
+  {
+    "id": "o-mito-de-sisifo",
+    "title": "O mito de Sísifo",
+    "author": "Albert Camus",
+    "imageUrl": "https://covers.openlibrary.org/b/isbn/9788501111647-L.jpg",
+    "href": null,
+    "sourceCommit": "user-request-2026-12-07",
+    "category": "Ideias e sociedade"
+  },
+  {
+    "id": "the-elements-of-typographic-style",
+    "title": "The Elements of Typographic Style",
+    "author": "Robert Bringhurst",
+    "imageUrl": "https://covers.openlibrary.org/b/isbn/9780881792126-L.jpg",
+    "href": null,
+    "sourceCommit": "user-request-2026-12-07",
+    "category": "Tecnologia"
+  },
+  {
+    "id": "um-preco-muito-alto",
+    "title": "Um preço muito alto",
+    "author": "Carl Hart",
+    "imageUrl": "https://covers.openlibrary.org/b/isbn/9788537812648-L.jpg",
+    "href": null,
+    "sourceCommit": "user-request-2026-12-07",
+    "category": "Ideias e sociedade"
+  },
+  {
+    "id": "capitaes-da-areia",
+    "title": "Capitães da Areia",
+    "author": "Jorge Amado",
+    "imageUrl": "/books/capitaes-da-areia-jose-olympio.png",
+    "href": null,
+    "sourceCommit": "user-request-2026-12-07",
+    "category": "Literatura"
+  },
+  {
+    "id": "a-regra-e-nao-ter-regras",
+    "title": "A regra é não ter regras",
+    "author": "Reed Hastings; Erin Meyer",
+    "imageUrl": "https://covers.openlibrary.org/b/isbn/9786555600315-L.jpg",
+    "href": null,
+    "sourceCommit": "user-request-2026-12-07",
+    "category": "Negócios"
+  },
+  {
+    "id": "as-veias-abertas-da-america-latina",
+    "title": "As veias abertas da América Latina",
+    "author": "Eduardo Galeano",
+    "imageUrl": "https://www.lpm.com.br/livros/Imagens/as_veias_abertas_da_america_latina_14x21_9788525420695_g.jpg",
+    "href": null,
+    "sourceCommit": "user-request-2026-12-07",
+    "category": "Ideias e sociedade"
+  },
+  {
     "id": "previsivelmente-irracional",
     "title": "Previsivelmente irracional",
     "author": "Dan Ariely",
@@ -264,5 +354,6 @@ export const books: Book[] = [
     "href": "https://a.co/d/7pkSXF1",
     "sourceCommit": "269f802",
     "category": "Literatura"
-  }
+  },
+
 ];

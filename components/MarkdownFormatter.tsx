@@ -1,3 +1,5 @@
+import styles from "./MarkdownFormatter.module.css";
+import type { Root } from "mdast";
 import {
   Center,
   Image,
@@ -24,17 +26,31 @@ interface MarkdownText {
   text: string;
 }
 
+// Keep the page title as the only h1 and compress skipped source levels.
+function normalizeHeadingLevels() {
+  return (tree: Root) => {
+    const levels: number[] = [];
+    for (const node of tree.children) {
+      if (node.type !== "heading") continue;
+      const originalDepth = node.depth;
+      while (levels.length && levels[levels.length - 1] >= originalDepth) levels.pop();
+      node.depth = Math.min(6, levels.length + 2) as typeof node.depth;
+      levels.push(originalDepth);
+    }
+  };
+}
+
 export default function MarkdownFormatter({ text }: MarkdownText) {
   return (
     <Markdown
-      remarkPlugins={[remarkGfm, remarkToc, remarkCallout]}
-      className={"text-[#f8e5e7] pb-12"}
+      remarkPlugins={[remarkGfm, normalizeHeadingLevels, remarkToc, remarkCallout]}
+      className={styles.prose}
       components={{
         code(props) {
           const { children, className, node, ...rest } = props;
           const match = /language-(\w+)/.exec(className || "");
           return match ? (
-            <div className="my-12 text-xs lg:text-sm">
+            <div className={styles.codeBlock}>
               <SyntaxHighlighter
                 PreTag="div"
                 language={match[1]}
@@ -49,53 +65,6 @@ export default function MarkdownFormatter({ text }: MarkdownText) {
             </code>
           );
         },
-        h1(props) {
-          return (
-            <h1
-              className="text-2xl !my-10 lg:text-3xl font-bold text-[#f09394]"
-              {...props}
-            >
-              {props.children}
-            </h1>
-          );
-        },
-        h2(props) {
-          return (
-            <h1
-              className="text-xl font-bold !my-8 lg:text-2xl text-[#f09394]"
-              {...props}
-            >
-              {props.children}
-            </h1>
-          );
-        },
-        h3(props) {
-          return (
-            <h1
-              className="text-lg font-bold !my-6 lg:text-xl text-[#f09394]"
-              {...props}
-            >
-              {props.children}
-            </h1>
-          );
-        },
-        ul(props) {
-          return (
-            <ul className="list-disc ml-4 text-sm" {...props}>
-              {props.children}
-            </ul>
-          );
-        },
-        li(props) {
-          return (
-            <li
-              className="text-base leading-relaxed lg:text-lg my-6"
-              {...props}
-            >
-              {props.children}
-            </li>
-          );
-        },
         p(props) {
           // Embeds and images render block elements. A <p> around them is
           // repaired by the browser before React hydrates, changing the tree.
@@ -106,14 +75,14 @@ export default function MarkdownFormatter({ text }: MarkdownText) {
             )
           );
           if (containsBlock) {
-            return <div className="text-base leading-relaxed lg:text-lg">{props.children}</div>;
+            return <div>{props.children}</div>;
           }
 
           const childContent =
             typeof props.children === "string" ? props.children : "";
 
           if (childContent == "/") {
-            return <br />
+            return null
           }
 
           if (childContent.startsWith("$$") && childContent.endsWith("$$")) {
@@ -130,27 +99,10 @@ export default function MarkdownFormatter({ text }: MarkdownText) {
             );
           }
 
-          if (childContent == "/") {
-            return <br></br>;
-          }
-
           return (
-            <p className="text-base leading-relaxed lg:text-lg" {...props}>
+            <p {...props}>
               {props.children}
             </p>
-          );
-        },
-        blockquote(props) {
-          return (
-            <blockquote className="relative w-5/5 mx-auto my-12 p-8 pl-12 italic font-sans text-lg text-[#f8e5e7] border-l-8 border-[#f09394] leading-7">
-              <span className="absolute left-2 top-[-10px] text-4xl text-[#f09394] font-sans">
-                &ldquo;
-              </span>
-              {props.children}
-              <span className="absolute right-2 bottom-[-10px] text-4xl text-[#f09394] font-sans">
-                &ldquo;
-              </span>
-            </blockquote>
           );
         },
         a(props) {
@@ -172,7 +124,6 @@ export default function MarkdownFormatter({ text }: MarkdownText) {
           return (
             <a
               href={props.href}
-              className="link-color bg-transparent hover:text-white"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -204,20 +155,6 @@ export default function MarkdownFormatter({ text }: MarkdownText) {
         td(props) {
           return <Td className="text-left">{props.children}</Td>;
         },
-        strong(props) {
-          return (
-            <strong className="font-bold text-[#3C7A89]">
-              {props.children}
-            </strong>
-          );
-        },
-        hr() {
-          return (
-            <div className="w-full flex justify-center place-items-baseline my-20">
-              <p className="font-heading text-xl ">ههههه</p>
-            </div>
-          );
-        },
         img(props) {
           return (
             <div className="flex justify-center items-center my-6 flex-col text-center">
@@ -226,7 +163,7 @@ export default function MarkdownFormatter({ text }: MarkdownText) {
                 boxSize={["100%", "80%", "70%"]}
                 alt={props.alt}
               />
-              <Text fontSize={"xs"} color={"GrayText"}>
+              <Text className={styles.caption}>
                 {props.alt}
               </Text>
             </div>

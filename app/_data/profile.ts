@@ -1,3 +1,5 @@
+import type { LinkPreviewData } from "@/components/ui/hover-preview";
+
 export const socialLinks = [
   { name: "GitHub", href: "https://github.com/IvanCCO" },
   { name: "LinkedIn", href: "https://www.linkedin.com/in/ivan-f-m-medeiros" },
@@ -6,33 +8,45 @@ export const socialLinks = [
   { name: '"Twitter"', href: "https://x.com/EuSouIvanFreire" },
 ];
 
-export const timeline = [
+type TimelinePart = { text: string; href?: string; preview?: LinkPreviewData };
+type TimelineYear = { year: string; paragraphs: TimelinePart[][] };
+
+export const timeline: TimelineYear[] = [
   {
     year: "2024",
-    title: "KindleTwoNotion",
-    role: "Um projeto próprio",
-    description: "Criei uma forma de levar os destaques e anotações do Kindle para o Notion. Uma ideia para aproximar a leitura do que fazemos com ela.",
-    href: "https://kindletwonotion.com",
-  },
-  {
-    year: "2024",
-    title: "South’s Eagles",
-    role: "Tecnologia e pesquisa",
-    description: "Na faculdade, conectei sensores, dados e computação em nuvem em um projeto para acompanhar níveis de estresse.",
-    href: "https://github.com/orgs/South-s-Eagles/repositories",
+    paragraphs: [
+      [
+        { text: "Criei o " },
+        { text: "KindleTwoNotion", href: "https://kindletwonotion.com", preview: { title: "KindleTwoNotion", description: "Destaques e anotações do Kindle organizados no Notion.", image: "/previews/kindletwonotion.png" } },
+        { text: " para levar meus destaques e anotações do Kindle ao Notion." },
+      ],
+      [
+        { text: "Na faculdade, participei do " },
+        { text: "South’s Eagles", href: "https://github.com/orgs/South-s-Eagles/repositories", preview: { title: "South’s Eagles", description: "Repositórios do projeto que conecta sensores e dados para acompanhar níveis de estresse." } },
+        { text: ", conectando sensores e dados para acompanhar níveis de estresse." },
+      ],
+    ],
   },
   {
     year: "2023",
-    title: "Desenvolvimento backend",
-    role: "C6 Bank",
-    description: "Sistemas financeiros, integrações e infraestrutura. Também construí o Geekbus, um projeto universitário para conectar pessoas e viagens em grupo.",
-    href: "https://c6bank.com",
+    paragraphs: [
+      [
+        { text: "Comecei a trabalhar com desenvolvimento backend no " },
+        { text: "C6 Bank", href: "https://c6bank.com", preview: { title: "C6 Bank", description: "Onde trabalhei com desenvolvimento backend, sistemas financeiros e integrações." } },
+        { text: ", criando sistemas financeiros e integrações." },
+      ],
+    ],
   },
   {
     year: "2022",
-    title: "Os primeiros projetos",
-    role: "Aprender construindo",
-    description: "Com o Point e o Start Travel, explorei monitoramento de máquinas e uma rede social para quem combina trabalho e viagens.",
-    href: "https://github.com/IvanCCO/StarTravel",
+    paragraphs: [
+      [
+        { text: "Entrei na faculdade e comecei a construir projetos como o " },
+        { text: "Point", href: "https://youtu.be/gsrfYBNBXMc?t=86", preview: { title: "Point", description: "Assista à apresentação do projeto no YouTube." } },
+        { text: " e o " },
+        { text: "Start Travel", href: "https://github.com/IvanCCO/StarTravel", preview: { title: "Start Travel", description: "Código do projeto que comecei a construir na faculdade." } },
+        { text: "." },
+      ],
+    ],
   },
 ];

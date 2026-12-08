@@ -5,7 +5,7 @@ import { PostCard } from "@/components/PostCard";
 import styles from "@/components/CollectionPage.module.css";
 
 export const metadata: Metadata = {
-  title: "Escritos — Ivan Freire",
+  title: "Anotações — Ivan Freire",
   description: "Textos sobre tecnologia, livros, escolhas e descobertas pelo caminho.",
   alternates: { canonical: "/artigos" },
 };
@@ -21,7 +21,7 @@ export default async function ArticlesPage() {
   }
   const years = [...postsByYear.keys()].sort((a, b) => b - a);
   return (
-    <CollectionPage title="Escritos" backHref="/#artigos" variant="posts">
+    <CollectionPage title="Anotações" backHref="/#artigos" variant="posts">
       {years.map(year => (
         <section key={year} aria-labelledby={`year-${year}`}>
           <h2 id={`year-${year}`} className={styles.year}>{year}</h2>

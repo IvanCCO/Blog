@@ -1,0 +1,46 @@
+/* Keep this exploration scoped to the prototype route, including Home's link reset. */
+a.highlight.highlight, a.emblem.emblem, a.cutout.cutout { color: var(--project-accent); text-decoration: none; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+a.highlight.highlight { padding: 0 2px 2px; background-image: linear-gradient(color-mix(in srgb, var(--project-accent) 32%, transparent), color-mix(in srgb, var(--project-accent) 32%, transparent)); background-size: 100% 5px; background-repeat: no-repeat; background-position: 0 100%; }
+@media (hover: hover) and (pointer: fine) {
+  a.highlight.highlight:hover { background-size: 100% 45%; color: var(--chakra-colors-text-primary); }
+  a.emblem.emblem:hover { background: color-mix(in srgb, var(--project-accent) 19%, transparent); color: var(--project-accent); }
+  a.cutout.cutout:hover { color: var(--project-accent); }
+  .cutout:hover .miniPhoto { transform: rotate(-8deg) scale(1.12); }
+  .cutout:hover .linkArrow { transform: translate(1px, -1px); }
+}
+a.emblem.emblem { display: inline-flex; align-items: center; gap: 5px; padding: 0 6px; margin: 0 1px; border: 1px solid color-mix(in srgb, var(--project-accent) 25%, transparent); border-radius: 6px; background: color-mix(in srgb, var(--project-accent) 8%, transparent); line-height: 1.4; vertical-align: baseline; white-space: nowrap; }
+.inlineIcon { display: inline-flex; align-self: center; }
+a.cutout.cutout { display: inline-flex; gap: 5px; align-items: baseline; padding: 0 1px 1px; border-bottom: 2px dotted color-mix(in srgb, var(--project-accent) 75%, transparent); white-space: nowrap; }
+.miniPhoto { display: inline-block; width: 25px; height: 20px; border-radius: 3px; overflow: hidden; align-self: center; transform: rotate(-4deg); transition: transform 180ms cubic-bezier(.23,1,.32,1); box-shadow: 0 0 0 1px #ffffff25; }
+.miniPhoto img { width: 100%; height: 100%; object-fit: cover; }
+.linkArrow { font-size: 12px; display: inline-block; transition: transform 180ms ease-out; }
+.shell { font-family: Georgia, "Times New Roman", serif; }
+.shell h3 { font-family: var(--font-heading), Georgia, serif; font-weight: 500; font-size: 18px; color: var(--chakra-colors-text-primary); line-height: 1.4; }
+.shell p { font-size: 14px; line-height: 1.65; color: var(--chakra-colors-text-reading); margin-top: 7px; }
+.note, .identityCard, .postcard { overflow: hidden; background: #24202c; border-radius: 12px; box-shadow: 0 0 0 1px #ffffff18, 0 16px 40px #0006; }
+.noteArt { padding: 24px 20px 16px; background: color-mix(in srgb, var(--project-accent) 12%, #211d29); color: var(--project-accent); display: flex; flex-direction: column; align-items: center; gap: 15px; }
+.bookTransfer { display: flex; align-items: center; justify-content: center; gap: 24px; height: 70px; }
+.bookTransfer > span { display: grid; place-items: center; width: 70px; height: 70px; border: 1px solid #ffffff15; border-radius: 15px; background: #ffffff08; transform: rotate(-6deg); }
+.bookTransfer i { font-size: 25px; font-style: normal; opacity: .65; }
+.bookTransfer b { display: grid; place-items: center; width: 57px; height: 62px; font-size: 40px; line-height: 1; color: #eee9f3; border: 2px solid #eee9f3; border-radius: 5px; transform: rotate(5deg); box-shadow: 4px 3px 0 #eee9f3; }
+.artLabel { font-size: 12px; font-style: italic; opacity: .85; }
+.symbol { padding: 8px; }
+.noteBody { padding: 18px; }
+.eyebrow { display: flex; justify-content: space-between; align-items: center; color: var(--project-accent); font-size: 11px; letter-spacing: .02em; margin-bottom: 8px; }
+.identityCard { padding: 22px; border-top: 2px solid var(--project-accent); }
+.identityTop { display: flex; gap: 14px; align-items: center; }
+.identityTop h3 { font-size: 17px; }
+.identityTop > div > span { display: block; color: var(--chakra-colors-text-secondary); font-size: 11px; margin-top: 4px; }
+.appIcon { display: grid; place-items: center; flex-shrink: 0; width: 56px; height: 56px; border-radius: 13px; color: var(--project-accent); background: color-mix(in srgb, var(--project-accent) 13%, transparent); box-shadow: inset 0 0 0 1px #ffffff0d; }
+.identityCard > p { margin-top: 16px; }
+.identityFooter { display: flex; justify-content: space-between; border-top: 1px solid #ffffff12; padding-top: 13px; margin-top: 18px; font-size: 11px; color: var(--project-accent); }
+.postcard { padding: 7px; border-radius: 5px; background: #eee5d8; }
+.postcardPhoto { height: 170px; position: relative; overflow: hidden; border-radius: 2px; }
+.postcardPhoto > img { object-fit: cover; }
+.photoBadge { display: grid; place-items: center; position: absolute; bottom: 10px; left: 10px; width: 36px; height: 36px; border-radius: 9px; color: var(--project-accent); background: #211d29; box-shadow: 0 2px 10px #0004; }
+.postcardBody { padding: 14px 10px 12px; }
+.postcardBody h3 { color: #302b35; }
+.postcardBody p { color: #625968; font-size: 13px; }
+.postcardBody .eyebrow { color: #78634e; }
+@media (prefers-reduced-motion: reduce) { .miniPhoto, .linkArrow { transition: none; } }
+@media (max-width: 400px) { a.emblem.emblem { white-space: normal; } }

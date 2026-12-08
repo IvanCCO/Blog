@@ -1,11 +1,11 @@
-.page { width: min(100% - 48px, 900px); margin: 0 auto; padding: 56px 0 80px; color: #e9e5ed; }
+.page { width: min(100% - 48px, 900px); margin: 0 auto; padding: 56px 0 80px; color: var(--chakra-colors-text-primary); }
 .header { margin-bottom: 40px; }
-.header h1 { font-size: 26px; font-weight: 500; margin-top: 26px; }
-.back { display: inline-flex; align-items: center; gap: 8px; color: #a49aac; font-size: 13px; text-decoration: none; }
+.header h1 { font-size: var(--chakra-fontSizes-pageTitle); line-height: 1.25; font-weight: 500; margin-top: 26px; }
+.back { display: inline-flex; align-items: center; gap: 8px; color: var(--chakra-colors-text-secondary); font-size: var(--chakra-fontSizes-caption); text-decoration: none; }
 .back:focus-visible { outline: 2px solid #bca6d6; outline-offset: 5px; }
 .booksGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 50px 32px; align-items: start; }
 .postsGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; align-items: start; }
 .postGroups { display: flex; flex-direction: column; gap: 52px; }
-.year { font-size: 20px; font-weight: 500; color: #b9afc2; margin-bottom: 22px; }
+.year { font-size: 22px; line-height: 1.4; font-weight: 600; color: var(--chakra-colors-text-primary); font-variant-numeric: lining-nums tabular-nums; margin-bottom: 22px; }
 @media (max-width: 750px) { .booksGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 600px) { .page { width: calc(100% - 40px); padding-top: 32px; } .header { margin-bottom: 30px; } .header h1 { font-size: 23px; } .booksGrid, .postsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; } }
+@media (max-width: 600px) { .page { width: calc(100% - 40px); padding-top: 32px; } .header { margin-bottom: 30px; } .booksGrid, .postsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; } }
