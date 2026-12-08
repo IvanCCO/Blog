@@ -95,6 +95,7 @@ export function SampleCard({
               {title}
             </Heading>
             <Text
+              data-typography-subtitle
               noOfLines={2}
               fontSize={{ base: "sm" }}
               lineHeight={{ base: "1.55", md: "1.6" }}

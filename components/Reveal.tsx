@@ -1,5 +1,5 @@
 import { motion, useAnimation, useInView } from "framer-motion";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactElement } from "react";
 
 interface Position {
   x?: number;
@@ -12,7 +12,7 @@ interface Animation {
 }
 
 interface Props {
-  children: JSX.Element;
+  children: ReactElement;
   width?: "fit-content" | "100%";
   position?: Position;
   animation?: Animation;
@@ -36,7 +36,7 @@ export const Reveal = ({
     if (isInView) {
       mainControls.start("visible");
     }
-  }, [isInView]);
+  }, [isInView, mainControls]);
 
   return (
     <div ref={ref} style={{ position: "relative", width, overflow: "hidden" }}>

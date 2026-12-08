@@ -1,4 +1,4 @@
-import { itim } from "@/app/fonts";
+import { lora } from "@/app/fonts";
 import { useRouter } from "next/navigation";
 
 export function Logo() {
@@ -6,7 +6,7 @@ export function Logo() {
 
   return (
     <div
-      className={`flex-none text-5xl py-3 text-white cursor-pointer w-fit ${itim.className}`}
+      className={`flex-none text-5xl py-3 text-white cursor-pointer w-fit ${lora.className}`}
       onClick={() => router.push("/")}
     >
       <span className="hidden md:inline" translate="no">Ivan.F</span>

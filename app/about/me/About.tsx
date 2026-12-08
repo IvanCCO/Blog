@@ -4,7 +4,7 @@ import { IoMdPaper } from "react-icons/io";
 
 export default function About() {
   return (
-    <div className="text-white font-inter space-y-4">
+    <div className="text-white font-body space-y-4">
       <h1 className="text-2xl border-b-4 border-purple-800 w-fit pr-4">
         Sobre Mim
       </h1>

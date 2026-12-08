@@ -1,4 +1,4 @@
-import { Metadata, ResolvingMetadata } from "next";
+import { Metadata } from "next";
 import { notFound } from 'next/navigation'
 import { formatUrlArticle } from "@/app/_lib/formatUrl";
 import Post from "./Post";
@@ -10,15 +10,15 @@ import { BlogPosting, WithContext } from "schema-dts";
 export const generateStaticParams = async () => allPosts.map((post) => ({ slug: post._raw.flattenedPath }))
 
 type Props = {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 };
 
 export async function generateMetadata(
-  { params }: Props,
-  parent: ResolvingMetadata
+  { params }: Props
 ): Promise<Metadata> {
 
-  const post = allPosts.find((post) => post._raw.flattenedPath === params.slug)
+  const { slug } = await params;
+  const post = allPosts.find((post) => post._raw.flattenedPath === slug)
 
   if (!post) {
     return {
@@ -57,8 +57,9 @@ export async function generateMetadata(
 
 export default async function Page({ params }: Props) {
 
+  const { slug } = await params;
   const post: PostType | undefined
-    = allPosts.find((post) => post._raw.flattenedPath === params.slug)
+    = allPosts.find((post) => post._raw.flattenedPath === slug)
 
   if (!post) {
     notFound()

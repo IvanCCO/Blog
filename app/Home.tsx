@@ -1,160 +1,116 @@
 "use client";
-import { Select, Text } from "@chakra-ui/react";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { MainCard } from "../components/MainCard/MainCard";
-import { SampleCard } from "../components/SampleCard/SampleCard";
-import { formatUrlArticle } from "./_lib/formatUrl";
-import { useRouter } from "next/navigation";
-import MainCardSkeleton from "@/components/MainCard/MainCardSkeleton";
-import { renderSkeletons } from "@/components/SampleCard/SampleCardSkeleton";
-import { Post } from "@/.contentlayer/generated";
-import Footer from "@/components/Footer";
 
-type HomeProps = {
-  postsListData: Post[];
-};
+import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
+import type { Post } from "@/.contentlayer/generated";
+import { FiArrowUpRight, FiGithub, FiInstagram, FiLinkedin, FiYoutube } from "react-icons/fi";
+import { HorizontalShelf } from "@/components/HorizontalShelf";
+import { books, socialLinks, timeline } from "./_data/profile";
+import portrait from "@/public/myself.jpg";
+import styles from "./Home.module.css";
 
-const INITIAL_VISIBLE_POSTS = 6;
-const LOAD_MORE_STEP = 3;
+export type HomePost = Pick<Post, "_id" | "title" | "description" | "tag" | "createdAt" | "url" | "imageUrl" | "imageAlt">;
+type HomeProps = { postsListData: HomePost[] };
+const socialIcons = [FiGithub, FiLinkedin, FiInstagram, FiYoutube];
 
-function getUniqueTags(posts: Post[]): string[] {
-  const tags = posts.map((post) => post.tag);
-  return Array.from(new Set(tags));
+function PostCover({ post, index }: { post: HomePost; index: number }) {
+  const [failed, setFailed] = useState(false);
+  const localImage = post.imageUrl.startsWith("/internal_posts/");
+  return (
+    <div className={styles.postCover}>
+      {localImage && !failed ? (
+        <Image src={post.imageUrl} alt={post.imageAlt || ""} fill sizes="220px" style={{ objectFit: "cover" }} onError={() => setFailed(true)} />
+      ) : (
+        <div className={styles.postPlaceholder} aria-hidden="true">
+          <span>{post.tag}</span>
+          <span className={styles.postNumber}>{String(index + 1).padStart(2, "0")}</span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function BookCover({ title, cover }: { title: string; cover: string }) {
+  const [failed, setFailed] = useState(false);
+  return (
+    <div className={styles.bookCover}>
+      {failed ? <span className={styles.bookFallback}>{title}</span> : (
+        <Image src={`https://m.media-amazon.com/images/I/${cover}`} alt={`Capa de ${title}`} fill sizes="128px" unoptimized style={{ objectFit: "contain", objectPosition: "left bottom" }} onError={() => setFailed(true)} />
+      )}
+    </div>
+  );
 }
 
 export default function Home({ postsListData }: HomeProps) {
-  const router = useRouter();
-
-  const [selectedTag, setSelectedTag] = useState<string | null>(null);
-  const [visiblePostsCount, setVisiblePostsCount] = useState(INITIAL_VISIBLE_POSTS);
-
-  const uniqueTags = useMemo(() => getUniqueTags(postsListData), [postsListData]);
-  const loadMoreTriggerRef = useRef<HTMLDivElement | null>(null);
-
-  const filteredPosts = useMemo(() => {
-    if (!selectedTag) return postsListData;
-    return postsListData.filter((post) => post.tag === selectedTag);
-  }, [postsListData, selectedTag]);
-
-  const visiblePosts = useMemo(() => {
-    return filteredPosts.slice(0, visiblePostsCount);
-  }, [filteredPosts, visiblePostsCount]);
-
-  const hasMorePosts = visiblePosts.length < filteredPosts.length;
-
-  useEffect(() => {
-    setVisiblePostsCount(INITIAL_VISIBLE_POSTS);
-  }, [selectedTag]);
-
-  useEffect(() => {
-    if (!hasMorePosts) return;
-    const triggerNode = loadMoreTriggerRef.current;
-    if (!triggerNode) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const [entry] = entries;
-        if (!entry?.isIntersecting) return;
-
-        setVisiblePostsCount((prevCount) =>
-          Math.min(prevCount + LOAD_MORE_STEP, filteredPosts.length)
-        );
-      },
-      {
-        root: null,
-        rootMargin: "0px 0px 220px 0px",
-        threshold: 0.15,
-      }
-    );
-
-    observer.observe(triggerNode);
-
-    return () => observer.disconnect();
-  }, [filteredPosts.length, hasMorePosts]);
-
-  const MainCardRender: React.FC = () => {
-    return (
-      <MainCard
-        id={postsListData[0]._raw.sourceFilePath}
-        title={postsListData[0].title}
-        createdAt={postsListData[0].createdAt}
-        readTime={postsListData[0].readTime}
-        description={postsListData[0].description}
-        imageUrl={formatUrlArticle(postsListData[0].imageUrl)}
-        imageAlt={postsListData[0].imageAlt}
-        onClick={() => router.push(postsListData[0].url)}
-      />
-    );
-  };
-
-  const renderPosts = (posts: Post[]) => {
-    if (posts.length > 0) {
-      return posts.map((value) => (
-        <SampleCard
-          key={value._raw.sourceFilePath}
-          title={value.title}
-          description={value.description}
-          createdAt={value.createdAt}
-          imageUrl={formatUrlArticle(value.imageUrl)}
-          imageAlt={value.imageAlt}
-          onClick={() => router.push(value.url)}
-        />
-      ));
-    } else {
-      return renderSkeletons(3);
-    }
-  };
-
   return (
-    <>
-      <main className="main space-y-8 grid place-items-center px-default-width md:px-44 sm:px-28 lg:px-52 xl:px-72 2xl:px-96 justify-center bg-he-background">
-        <div className="space-y-2 text-white w-full">
-          {postsListData[0] ? <MainCardRender /> : <MainCardSkeleton />}
-        </div>
-        <div className="space-y-3 w-full">
-          <div className="flex justify-between place-items-center text-white">
-            <Text fontSize={"xl"} fontWeight={"normal"} fontFamily="heading">
-              Artigos
-            </Text>
-            <Select
-              aria-label="Select a topic"
-              sx={{
-                "--select-bg": "transparent !important",
-              }}
-              bg={"#16141C"}
-              variant="flushed"
-              w={1 / 3}
-              onChange={(e) => {
-                const selectedValue = e.target.value;
-                if (selectedValue === "all") {
-                  setSelectedTag(null);
-                } else {
-                  setSelectedTag(uniqueTags[parseInt(selectedValue, 10)]);
-                }
-              }}
-            >
-              <option value="all">Todos</option>
-              {uniqueTags.map((tag, index) => (
-                <option key={index} value={index}>
-                  {tag}
-                </option>
-              ))}
-            </Select>
+    <main className={styles.page} id="inicio">
+      <section className={styles.intro} aria-labelledby="intro-title">
+        <div className={styles.introTop}>
+          <Image src={portrait} alt="Ivan Freire" width={64} height={64} priority className={styles.avatar} />
+          <div className={styles.identity}>
+            <h1 id="intro-title">Ivan Freire</h1>
+            <p className={styles.subtitle} data-typography-subtitle>Entre diversas contradições, curiosidade, enquadramentos e felicidade</p>
           </div>
-          <div className="grid w-full grid-cols-1 items-stretch gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {renderPosts(visiblePosts)}
-          </div>
-          {hasMorePosts && (
-            <>
-              <div ref={loadMoreTriggerRef} className="h-6 w-full" aria-hidden="true" />
-              <Text color="whiteAlpha.700" textAlign="center" fontSize="sm">
-                Carregando mais artigos...
-              </Text>
-            </>
-          )}
         </div>
-        <Footer />
-      </main>
-    </>
+        <div className={styles.bio}>
+          <p>Gosto de construir coisas, entender como elas funcionam e compartilhar o que aprendo pelo caminho. Trabalho com desenvolvimento backend e transformo algumas das minhas ideias em projetos próprios.</p>
+          <p>Este é meu cantinho na internet. Aqui escrevo sobre tecnologia, livros e escolhas — e sobre as experiências que vão mudando meu jeito de ver o mundo.</p>
+        </div>
+        <div className={styles.socials} aria-label="Redes sociais">
+          {socialLinks.map((social, index) => {
+            const Icon = socialIcons[index];
+            return (
+              <a key={social.name} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={`${social.name} (abre em nova aba)`}>
+                {Icon ? <Icon size={15} aria-hidden="true" /> : <span aria-hidden="true">𝕏</span>}
+                <span>{social.name}</span>
+              </a>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className={styles.journey} id="trajetoria" aria-labelledby="journey-title">
+        <h2 id="journey-title">Pelo caminho</h2>
+        <ol className={styles.timeline}>
+          {timeline.map((entry) => (
+            <li key={`${entry.year}-${entry.title}`}>
+              <span className={styles.timelineDot} aria-hidden="true" />
+              <span className={styles.year}>{entry.year}</span>
+              <div>
+                <h3><a href={entry.href} target="_blank" rel="noopener noreferrer">{entry.title}<FiArrowUpRight size={13} aria-label="Abre em nova aba" /></a></h3>
+                <p className={styles.role}>{entry.role}</p>
+                <p className={styles.timelineDescription}>{entry.description}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <HorizontalShelf id="artigos" title="Escritos" description="Ideias, descobertas e algumas reflexões.">
+        {postsListData.map((post, index) => (
+          <Link href={post.url} key={post._id} className={styles.postCard}>
+            <PostCover post={post} index={index} />
+            <h3>{post.title}</h3>
+            <p data-typography-subtitle>{post.description}</p>
+          </Link>
+        ))}
+        {postsListData.length === 0 && <p className={styles.empty}>Novos textos em breve.</p>}
+      </HorizontalShelf>
+
+      <HorizontalShelf id="livros" title="Na estante" description="Livros que me acompanham e deixam alguma coisa.">
+        {books.map(book => (
+          <a key={book.title} href={book.href} target="_blank" rel="noopener noreferrer sponsored" className={styles.bookCard} aria-label={`${book.title}, de ${book.author} — ver na Amazon (nova aba)`}>
+            <BookCover title={book.title} cover={book.cover} />
+            <h3>{book.title}</h3>
+            <p>{book.author}</p>
+          </a>
+        ))}
+      </HorizontalShelf>
+
+      <footer className={styles.footer}>
+        <span>Feito com curiosidade, por Ivan Freire.</span>
+      </footer>
+    </main>
   );
 }

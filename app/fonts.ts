@@ -1,14 +1,7 @@
-import { Inter, Itim } from "next/font/google";
+import { Lora } from "next/font/google";
 
-export const inter = Inter({
+export const lora = Lora({
   subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-export const itim = Itim({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-itim",
+  variable: "--font-heading",
   display: "swap",
 });

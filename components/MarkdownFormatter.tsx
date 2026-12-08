@@ -97,6 +97,18 @@ export default function MarkdownFormatter({ text }: MarkdownText) {
           );
         },
         p(props) {
+          // Embeds and images render block elements. A <p> around them is
+          // repaired by the browser before React hydrates, changing the tree.
+          const containsBlock = props.node?.children.some((child) =>
+            child.type === "element" && (
+              child.tagName === "img" ||
+              (child.tagName === "a" && String(child.properties.href).startsWith(YOUTUBE_URL))
+            )
+          );
+          if (containsBlock) {
+            return <div className="text-base leading-relaxed lg:text-lg">{props.children}</div>;
+          }
+
           const childContent =
             typeof props.children === "string" ? props.children : "";
 
@@ -202,7 +214,7 @@ export default function MarkdownFormatter({ text }: MarkdownText) {
         hr() {
           return (
             <div className="w-full flex justify-center place-items-baseline my-20">
-              <p className="font-itim text-xl ">ههههه</p>
+              <p className="font-heading text-xl ">ههههه</p>
             </div>
           );
         },
@@ -210,7 +222,7 @@ export default function MarkdownFormatter({ text }: MarkdownText) {
           return (
             <div className="flex justify-center items-center my-6 flex-col text-center">
               <Image
-                src={props.src}
+                src={typeof props.src === "string" ? props.src : undefined}
                 boxSize={["100%", "80%", "70%"]}
                 alt={props.alt}
               />

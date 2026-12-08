@@ -92,7 +92,7 @@ export default function Suggestions() {
   ];
 
   return (
-    <div className="text-white font-inter flex flex-col items-center space-y-4 h-full lg:items-start">
+    <div className="text-white font-body flex flex-col items-center space-y-4 h-full lg:items-start">
       <h1 className="text-2xl border-b-4 border-purple-800 w-fit text-start pr-2 text-white mb-5">
         Leituras do momento
       </h1>
