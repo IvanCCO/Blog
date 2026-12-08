@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ComponentPropsWithoutRef, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
+import { FiGithub } from "react-icons/fi";
 import styles from "./hover-preview.module.css";
 
 export type LinkPreviewData = {
@@ -13,14 +14,17 @@ export type LinkPreviewData = {
   color?: string;
   /** Vídeo do YouTube que toca (mudo) dentro do preview, enquanto ele está aberto. */
   video?: { id: string; start?: number };
+  /** Várias imagens lado a lado (mosaico), em vez de uma só. */
+  images?: string[];
   /** Só a imagem, sem título nem descrição (a imagem aparece na proporção 4:3, sem corte). */
   imageOnly?: boolean;
   /** Largura ÷ altura da imagem no modo `imageOnly` (padrão 4/3). */
   imageAspect?: number;
 };
 
-type HoverPreviewLinkProps = ComponentPropsWithoutRef<"a"> & {
-  href: string;
+type HoverPreviewLinkProps = Omit<ComponentPropsWithoutRef<"a">, "href"> & {
+  /** Sem `href`, vira um botão: só mostra o preview (hover ou toque). */
+  href?: string;
   preview: LinkPreviewData;
   /** `accent`: sempre colorido. `ghost`: texto comum até o hover, como os links de ação da bio. */
   variant?: "accent" | "ghost";
@@ -43,8 +47,10 @@ type Position = { left: number; top: number; width: number; below: boolean };
  */
 export function HoverPreviewLink({ href, preview, variant = "accent", children, className, style, ...props }: HoverPreviewLinkProps) {
   const previewId = useId();
+  const Tag = href ? "a" : "button";
+  const isGithub = !!href && /^https?:\/\/(www\.)?github\.com\//.test(href);
   const contentId = `popover-content-${previewId}`;
-  const anchorRef = useRef<HTMLAnchorElement>(null);
+  const anchorRef = useRef<HTMLElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const [failedImage, setFailedImage] = useState<string>();
@@ -105,20 +111,20 @@ export function HoverPreviewLink({ href, preview, variant = "accent", children, 
 
   return (
     <>
-      <a
-        {...props}
-        ref={anchorRef}
-        href={href}
+      <Tag
+        {...(props as object)}
+        ref={anchorRef as never}
+        {...(href ? { href } : { type: "button" as const })}
         aria-haspopup="dialog"
         aria-expanded={mounted && shown}
         aria-describedby={[props["aria-describedby"], mounted ? contentId : undefined].filter(Boolean).join(" ") || undefined}
-        rel={props.rel ?? (props.target === "_blank" ? "noopener noreferrer" : undefined)}
+        rel={href ? props.rel ?? (props.target === "_blank" ? "noopener noreferrer" : undefined) : undefined}
         className={[styles.link, variant === "ghost" && styles.ghost, className].filter(Boolean).join(" ")}
         style={{ "--link-accent": preview.color ?? "var(--chakra-colors-text-link)", ...style } as CSSProperties}
         onClick={event => {
-          props.onClick?.(event);
+          props.onClick?.(event as never);
           // Sem hover: o primeiro toque só mostra o preview; com ele aberto, o toque segue o link.
-          if (event.defaultPrevented || !noHover() || (mounted && shown)) return;
+          if (event.defaultPrevented || !noHover() || (mounted && shown) || !href && mounted) return;
           event.preventDefault();
           open(0);
         }}
@@ -129,7 +135,7 @@ export function HoverPreviewLink({ href, preview, variant = "accent", children, 
       >
         {preview.icon && <Image className={styles.icon} src={preview.icon} width={19} height={19} alt="" />}
         <span className={styles.label}>{children}</span>
-      </a>
+      </Tag>
       {mounted && createPortal(
         <div
           ref={cardRef}
@@ -142,6 +148,7 @@ export function HoverPreviewLink({ href, preview, variant = "accent", children, 
           onMouseLeave={() => { if (!noHover()) close(CLOSE_DELAY); }}
           onClick={() => {
             // O preview inteiro é clicável: leva para o mesmo destino do link.
+            if (!href) return;
             if (props.target === "_blank") window.open(href, "_blank", "noopener,noreferrer");
             else window.location.assign(href);
           }}
@@ -158,6 +165,12 @@ export function HoverPreviewLink({ href, preview, variant = "accent", children, 
                 tabIndex={-1}
               />
             </div>
+          ) : preview.images?.length ? (
+            <div className={`${styles.image} ${styles.mosaic}`} style={{ gridTemplateColumns: `repeat(${preview.images.length}, 1fr)` }}>
+              {preview.images.map(src => (
+                <div key={src} className={styles.tile}><Image src={src} alt="" fill sizes="120px" /></div>
+              ))}
+            </div>
           ) : preview.image && failedImage !== preview.image && (
             <div className={`${styles.image} ${preview.imageOnly ? styles.imageOnly : ""}`} style={preview.imageOnly && preview.imageAspect ? { aspectRatio: preview.imageAspect } : undefined}>
               <Image
@@ -170,9 +183,9 @@ export function HoverPreviewLink({ href, preview, variant = "accent", children, 
             </div>
           )}
           {/* Nos vídeos o próprio player basta: sem título nem descrição. */}
-          {!preview.video && !preview.imageOnly && (
+          {!preview.video && !preview.imageOnly && !preview.images?.length && (
             <div className={styles.body}>
-              <span className={styles.title}>{preview.title}</span>
+              <span className={styles.title}>{isGithub && <FiGithub className={styles.titleIcon} aria-hidden="true" />}{preview.title}</span>
               <p className={styles.description}>{preview.description}</p>
             </div>
           )}

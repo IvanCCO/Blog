@@ -24,10 +24,6 @@
 .timeline { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--chakra-space-readingGroup); }
 .timeline li { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 24px; align-items: baseline; }
 .timeline li.cut { display: block; }
-.year { color: var(--chakra-colors-text-primary); font-family: var(--font-heading), Georgia, serif; font-size: var(--chakra-fontSizes-md); font-weight: 600; line-height: var(--chakra-lineHeights-reading); font-variant-numeric: lining-nums tabular-nums; }
-.timelineText { max-width: 62ch; font-size: var(--chakra-fontSizes-md); line-height: var(--chakra-lineHeights-reading); color: var(--chakra-colors-text-reading); }
-.timelineText p + p { margin-top: var(--chakra-space-readingParagraph); }
-.timelineText a { color: var(--chakra-colors-text-link); text-decoration: underline; text-decoration-color: #a48ab8; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .empty { color: #a39aaf; padding: 24px 0; }
 @media (hover: hover) and (pointer: fine) { .socials a:hover, .timeline a:hover { color: #eee5f8; } }
 @media (max-width: 600px) { .page { width: calc(100% - 40px); padding-top: var(--sp-8); gap: var(--sp-12); } .introTop { grid-template-columns: 64px minmax(0, 1fr); gap: 16px; } .intro h1 { font-size: 27px; }  .socials { gap: var(--sp-3) var(--sp-4); } .timeline li { grid-template-columns: 48px minmax(0, 1fr); column-gap: 16px; } }

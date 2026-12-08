@@ -1,0 +1,5 @@
+/* Ano + texto de uma linha da timeline. Usado na home e dentro do buraco do corte; as variáveis permitem trocar as cores (ex.: tinta sobre papel claro). */
+.year { color: var(--tl-year, var(--chakra-colors-text-primary)); font-family: var(--font-heading), Georgia, serif; font-size: var(--chakra-fontSizes-md); font-weight: 600; line-height: var(--chakra-lineHeights-reading); font-variant-numeric: lining-nums tabular-nums; }
+.timelineText { max-width: 62ch; font-size: var(--chakra-fontSizes-md); line-height: var(--chakra-lineHeights-reading); color: var(--tl-text, var(--chakra-colors-text-reading)); }
+.timelineText p + p { margin-top: var(--chakra-space-readingParagraph); }
+.timelineText a { color: var(--tl-link, var(--chakra-colors-text-link)); text-decoration: underline; text-decoration-color: #a48ab8; text-decoration-thickness: 1px; text-underline-offset: 3px; }

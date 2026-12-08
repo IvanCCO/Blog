@@ -8,13 +8,15 @@ export const socialLinks = [
   { name: '"Twitter"', href: "https://x.com/EuSouIvanFreire" },
 ];
 
-type TimelinePart = { text: string; href?: string; preview?: LinkPreviewData };
-type TimelineYear = { year: string; paragraphs: TimelinePart[][] };
+export type TimelinePart = { text: string; href?: string; preview?: LinkPreviewData };
+export type TimelineYear = { year: string; paragraphs: TimelinePart[][] };
 /** Uma "linha de corte" entre períodos da timeline (brincadeira). */
 type TimelineCut = { cut: string };
 export type TimelineEntry = TimelineYear | TimelineCut;
 
 const link = (text: string, href: string, preview: LinkPreviewData): TimelinePart => ({ text, href, preview });
+/** Trecho que só mostra uma pré-visualização (sem destino): vira botão. */
+const peek = (text: string, preview: LinkPreviewData): TimelinePart => ({ text, preview });
 
 export const timeline: TimelineEntry[] = [
   {
@@ -88,9 +90,34 @@ export const brioLink = {
   } satisfies LinkPreviewData,
 };
 
-/** Fotos que aparecem no "buraco" da linha de corte da timeline (em ordem cronológica). */
-export const cutPhotos = [
-  { year: "2007", src: "/timeline/2007.webp", alt: "Eu criança, fantasiado de vampiro" },
-  { year: "2013", src: "/timeline/2013.webp", alt: "Eu com o rosto pintado de caveira" },
-  { year: "2021", src: "/timeline/2021.webp", alt: "Eu em uma pedra, com a praia ao fundo" },
+/** Os anos "cortados": aparecem dentro do buraco da linha de corte, no mesmo formato da timeline (ano, texto e links com pré-visualização). */
+export const cutEntries: TimelineYear[] = [
+  {
+    year: "2021",
+    paragraphs: [[
+      { text: "A vida começou a " },
+      peek("voltar ao normal", { title: "Praia", description: "", image: "/previews/praia.webp", imageOnly: true, imageAspect: 4 / 3, color: "#9dd6bd" }),
+      { text: " aos poucos e tentei ser " },
+      link("pro player de Fortnite", "https://www.youtube.com/watch?v=WHDftJ_4IoA", { title: "Pro player de Fortnite", description: "", video: { id: "WHDftJ_4IoA" }, color: "#bda8eb" }),
+      { text: "." },
+    ]],
+  },
+  {
+    year: "2020",
+    paragraphs: [[
+      { text: "A " },
+      peek("pandemia me deixou maluco", { title: "Pandemia", description: "", image: "/previews/pandemia.webp", imageOnly: true, imageAspect: 4 / 3, color: "#f0a8ac" }),
+      { text: " e fiquei fazendo " },
+      peek("muita arte", { title: "Arte", description: "", images: ["/previews/arte-1.webp", "/previews/arte-2.webp", "/previews/arte-3.webp"], color: "#e9b977" }),
+      { text: "." },
+    ]],
+  },
+  {
+    year: "2012",
+    paragraphs: [[
+      { text: "Gostava de " },
+      peek("atuar", { title: "Atuar", description: "", image: "/previews/atuar-teatro.webp", imageOnly: true, imageAspect: 804 / 400, color: "#92cddd" }),
+      { text: " e jogar bola." },
+    ]],
+  },
 ];

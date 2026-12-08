@@ -1,0 +1,55 @@
+/* Linha de corte: o visitante segura a tesoura e corta o papel (tecido simulado em canvas); o papel solta, cai e revela os anos "cortados" da timeline. */
+.root { position: relative; width: 100%; --fabric: #16141c; }
+.hit { position: absolute; inset: 0; z-index: 6; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.hit:focus-visible { outline: 2px solid #bca6d6; outline-offset: 6px; border-radius: 8px; }
+
+[data-state="open"] .hit { pointer-events: none; } /* aberto: o conteúdo (links com pré-visualização) precisa receber o mouse */
+
+/* O espaço aberto tem a altura do conteúdo (definida em JS); fechado, é só a linha. */
+.stage { position: relative; height: 21px; transition: height 760ms cubic-bezier(0.65, 0, 0.35, 1); }
+[data-state="cutting"] .stage, [data-state="falling"] .stage, [data-state="open"] .stage { transition: height 520ms cubic-bezier(0.23, 1, 0.32, 1); }
+
+/* Linha tracejada e rótulo */
+.rule { position: absolute; left: 0; right: 0; top: 10px; border-top: 1px dashed #ffffff26; transition: opacity 180ms ease-out; }
+.label { position: absolute; left: 50%; top: 0; transform: translateX(-50%); padding: 0 14px; background: var(--fabric); color: #7d7688; font-size: var(--chakra-fontSizes-caption); line-height: 21px; white-space: nowrap; z-index: 5; transition: opacity 180ms ease-out; }
+[data-state="cutting"] .label, [data-state="falling"] .label, [data-state="open"] .label { opacity: 0; }
+[data-state="cutting"] .rule, [data-state="falling"] .rule, [data-state="open"] .rule { opacity: 0; }
+
+/* Tesoura: posição e ângulo vêm do JS (variáveis --sx/--sy/--sr); some depois do corte */
+.shears { position: absolute; left: 0; top: 0; z-index: 5; margin: -12px 0 0 -13px; transform: translate(var(--sx, 0px), var(--sy, 10px)) rotate(var(--sr, 0deg)); transform-origin: 13px 12px; filter: drop-shadow(0 2px 3px #0008); transition: opacity 280ms ease-out, translate 280ms cubic-bezier(0.23, 1, 0.32, 1), scale 160ms cubic-bezier(0.23, 1, 0.32, 1); pointer-events: none; }
+[data-state="cutting"] .shears { will-change: transform; } /* só enquanto corta: evita manter uma camada à toa */
+/* Ao terminar o corte a tesoura segue no sentido do corte e some (orientação), em vez de piscar no lugar */
+[data-state="falling"] .shears, [data-state="open"] .shears { opacity: 0; translate: 18px 0; }
+
+/* Alça da tesoura: área de toque de 52px, segue a tesoura */
+.grab { position: absolute; left: 0; top: 0; z-index: 7; width: 52px; height: 52px; margin: -26px 0 0 -26px; transform: translate(var(--sx, 0px), var(--sy, 10px)); cursor: grab; touch-action: none; border-radius: 50%; -webkit-tap-highlight-color: transparent; }
+.grab:active { cursor: grabbing; }
+
+/* Feedback imediato (só quando há interação): a tesoura cresce um pouco no hover e cede no toque; solta rápido */
+.stage:has(.grab:hover) .shears { scale: 1.08; }
+.stage:has(.grab:active) .shears { scale: 0.97; transition-duration: 280ms, 280ms, 100ms; }
+/* Um clique solto repete o convite: a tesoura dá um empurrãozinho e volta (acontece só quando a pessoa clica) */
+.bump { animation: bump 560ms cubic-bezier(0.23, 1, 0.32, 1) 1; }
+@keyframes bump { 0% { translate: 0 0; } 35% { translate: 20px 0; } 100% { translate: 0 0; } }
+
+/* O papel escuro (canvas), por cima do buraco */
+.canvas { position: absolute; left: 0; z-index: 3; pointer-events: none; display: block;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 210px), transparent calc(100% - 20px)); mask-image: linear-gradient(to bottom, #000 calc(100% - 210px), transparent calc(100% - 20px)); } /* o papel que cai some suavemente, sem ser cortado seco pela borda do canvas */
+
+/* O buraco de papel: sem sombras por dentro, só o papel claro com fibra e os anos cortados */
+.wrap { position: absolute; left: 0; right: 0; top: 10px; bottom: 0; opacity: 0; pointer-events: none; transition: opacity 200ms ease-out; }
+.visible { opacity: 1; pointer-events: auto; }
+.paper { position: absolute; inset: 0; overflow: hidden; background: #f6f0de; border-radius: 8px; }
+.paper::before { content: ""; position: absolute; inset: 0; opacity: .5; mix-blend-mode: multiply; pointer-events: none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .48  0 0 0 0 .35  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+
+/* Continuação da timeline: mesma grade (ano | texto) e mesmo ritmo das outras linhas, só que em tinta sobre o papel */
+.rows { --tl-year: #2b2620; --tl-text: #4b4438; --tl-link: #2b2620; --ghost-dot: #2b262050; --accent-strength: 58%; --accent-base: #000;
+  position: relative; z-index: 2; margin: 0; padding: 30px 32px 32px; display: flex; flex-direction: column; gap: var(--chakra-space-readingGroup); }
+.row { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 24px; align-items: baseline; }
+@media (max-width: 600px) { .rows { padding: 24px 20px 26px; } .row { grid-template-columns: 48px minmax(0, 1fr); column-gap: 16px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .stage { transition: none; }
+  .bump { animation: none; }
+  .shears { transition: opacity 200ms ease-out; translate: 0 0 !important; }
+}
