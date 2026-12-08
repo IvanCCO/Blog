@@ -6,8 +6,9 @@ const theme = extendTheme({
     useSystemColorMode: false,
   },
   fonts: {
-    heading: "var(--font-itim), cursive",
-    body: "var(--font-inter), sans-serif",
+    heading: "var(--font-heading), Georgia, serif",
+    body: 'Georgia, "Times New Roman", serif',
+    mono: 'Georgia, "Times New Roman", serif',
   },
   breakpoints: {
     sm: "640px",

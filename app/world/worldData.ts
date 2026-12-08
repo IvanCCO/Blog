@@ -1,4 +1,3 @@
-import { StringFieldDef } from "contentlayer/core";
 
 type LocationData = {
   type: string;

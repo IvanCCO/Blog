@@ -73,6 +73,7 @@ export function MainCard({
               {title}
             </Heading>
             <Text
+              data-typography-subtitle
               color={"whiteAlpha.700"}
               maxW={{ lg: "70%" }}
               fontSize={{ base: "sm", xl: "md" }}

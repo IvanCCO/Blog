@@ -5,7 +5,7 @@ export const config = {
   matcher: ['/api/posts', '/api/world'], // Define both matchers
 };
 
-export async function middleware(req : NextRequest) {
+export async function proxy(req : NextRequest) {
   const url = req.nextUrl.pathname;
 
   if (url === '/api/posts') {

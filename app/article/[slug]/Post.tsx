@@ -56,7 +56,7 @@ export default function Post({ postData }: PostProps) {
                 <h1 className="text-xl sm:text-2xl md:text-3xl text-white font-semibold">
                   {article.title}
                 </h1>
-                <p className="text-sm sm:text-lg font-light text-neutral-400">
+                <p data-typography-subtitle className="text-sm sm:text-lg font-light text-neutral-400">
                   {article.description}
                 </p>
               </>

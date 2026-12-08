@@ -7,10 +7,10 @@ import { Blog, WithContext } from "schema-dts";
 import Script from "next/script";
 import { allPosts } from "@/.contentlayer/generated";
 import Header from "@/components/Header";
-import { Agentation  } from "agentation";
-import { inter, itim } from "./fonts";
+import { lora } from "./fonts";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.ivanfreire.me"),
   title: "Ivan Freire",
   description:
     "Nesse blog compartilho minha jornada, vivências, derrotas, vitórias e desafios.",
@@ -66,7 +66,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt" style={{ colorScheme: "dark" }} suppressHydrationWarning>
+    <html lang="pt-BR" data-scroll-behavior="smooth" style={{ colorScheme: "dark" }} suppressHydrationWarning>
+      <head>
+        {process.env.NODE_ENV === "development" && (
+          <Script
+            src="https://unpkg.com/react-grab@0.2.0/dist/index.global.js"
+            crossOrigin="anonymous"
+            strategy="afterInteractive"
+          />
+        )}
+      </head>
       <Script
         id="blog-root-schema"
         type="application/ld+json"
@@ -74,13 +83,12 @@ export default function RootLayout({
           __html: JSON.stringify(jsonLd),
         }}
       />
-      <body className={`${itim.variable} ${inter.variable} ${inter.className} bg-he-background`}>
+      <body className={`${lora.variable} bg-he-background`}>
         <Providers>
           <Header />
           {children}
         </Providers>
         <Analytics />
-        {process.env.NODE_ENV === "development" && <Agentation />}
       </body>
     </html>
   );

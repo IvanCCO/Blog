@@ -42,10 +42,11 @@ const config: Config = {
         "he-cycle": "#7A7A8D",
       },
       fontFamily: {
-        itim: ["var(--font-itim)", "cursive"],
-        inter: ["var(--font-inter)", "sans-serif"],
-        jomolhari: ["Jomolhari", "serif"],
-        playfair: ["Playfair"],
+        heading: ["var(--font-heading)", "Georgia", "serif"],
+        body: ["Georgia", "Times New Roman", "serif"],
+        sans: ["Georgia", "Times New Roman", "serif"],
+        serif: ["Georgia", "Times New Roman", "serif"],
+        mono: ["Georgia", "Times New Roman", "serif"],
       },
       fontSize: {
         "2xl": "1.75rem",

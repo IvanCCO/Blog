@@ -79,7 +79,7 @@ export default function World({ locations }) {
       <main className="bg-he-background h-screen">
         <div>
           <div className="top-0 left-0 z-10 absolute pt-20 text-white w-full text-center flex justify-center flex-col bg-transparent backdrop-blur-sm space-y-3">
-            <p className="text-lg md:text-2xl font-semibold font-inter">
+            <p className="text-lg md:text-2xl font-semibold font-body">
               Globo
             </p>
             <p className="text-sm md:text-base text-low-text-black ">

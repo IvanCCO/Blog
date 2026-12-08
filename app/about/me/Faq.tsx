@@ -40,7 +40,7 @@ const dict =
 
 export default function FAQ() {
     return (
-        <Center flexDirection={"column"} color={"white"} fontFamily={"Inter, sans-serif"} py={8}>
+        <Center flexDirection={"column"} color={"white"} fontFamily="body" py={8}>
             <Reveal
                 animation={{ delay: 0.5 }}
                 position={{ y: 75 }}
