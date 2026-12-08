@@ -70,6 +70,7 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" data-scroll-behavior="smooth" style={{ colorScheme: "dark" }} suppressHydrationWarning>
       <head>
+        <noscript><style>{".rise-view{opacity:1!important;transform:none!important}"}</style></noscript>
         {process.env.NODE_ENV === "development" && (
           <Script
             src="https://unpkg.com/react-grab@0.2.0/dist/index.global.js"

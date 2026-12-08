@@ -1,7 +1,16 @@
-.card { position: relative; display: flex; align-items: stretch; gap: 12px; width: 270px; max-width: 100%; height: 100px; padding: 12px; overflow: hidden; border: 1px solid #ffffff14; border-radius: 16px; background: #14101a; isolation: isolate; }
-.glow { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(120% 140% at 0% 0%, var(--c1), transparent 65%), radial-gradient(110% 130% at 100% 100%, var(--c2), transparent 70%), #14101a; opacity: .55; transition: background .8s ease; }
-.glow::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent, rgba(0, 0, 0, .55)); }
+.root { position: relative; width: 270px; max-width: 100%; height: 100px; }
+.card { position: relative; z-index: 1; display: flex; align-items: stretch; gap: 12px; width: 100%; height: 100%; padding: 12px; overflow: hidden; border: 1px solid #ffffff14; border-radius: 16px; background: #14101a; isolation: isolate; }
+.glow { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; opacity: .55; }
+.glow::after { z-index: 1; content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent, rgba(0, 0, 0, .55)); }
 .host { position: fixed; top: 0; left: -9999px; width: 200px; height: 200px; pointer-events: none; }
+/* Brilho da capa (como antes), agora com as duas cores ondulando devagar (só transform). */
+.led { position: absolute; inset: 0; z-index: 0; pointer-events: none; border-radius: 16px; overflow: hidden; filter: blur(14px); opacity: .28; transition: opacity .6s ease-out; }
+.playing .led { opacity: .4; }
+.blobA, .blobB { position: absolute; width: 95%; height: 175%; will-change: transform; }
+.blobA { left: -25%; top: -40%; background: radial-gradient(closest-side, var(--c1), transparent 100%); animation: waveA 8s ease-in-out infinite alternate; }
+.blobB { right: -25%; top: -5%; background: radial-gradient(closest-side, var(--c2), transparent 100%); animation: waveB 10s ease-in-out infinite alternate; }
+@keyframes waveA { from { transform: translate3d(-4%, -4%, 0) scale(1); } to { transform: translate3d(26%, 10%, 0) scale(1.1); } }
+@keyframes waveB { from { transform: translate3d(4%, 6%, 0) scale(1.05); } to { transform: translate3d(-26%, -10%, 0) scale(.95); } }
 .coverWrap { position: relative; flex: 0 0 74px; width: 74px; align-self: center; }
 .coverButton { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 8px; }
 .coverButton:focus-visible, .iconButton:focus-visible { outline: 2px solid #bca6d6; outline-offset: 3px; }
@@ -30,5 +39,18 @@
 @keyframes progress { to { transform: scaleX(1); } }
 @keyframes spin { to { rotate: 360deg; } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-@media (max-width: 600px) { .card { width: 100%; } }
-@media (prefers-reduced-motion: reduce) { .vinyl::before { animation: none; } .cover, .vinyl, .glow { transition: none; } .cover img, .text { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .blobA, .blobB { animation: none; } .vinyl::before { animation: none; } .cover, .vinyl, .glow { transition: none; } .cover img, .text { animation: none; } }
+
+/* Mobile: só a capa no canto; o vinil fica "dentro" e sai para o lado ao tocar. */
+@media (max-width: 760px) {
+  .root { width: 56px; height: 56px; }
+  .led { border-radius: 10px; filter: blur(10px); }
+  .card { padding: 0; gap: 0; overflow: visible; border: 0; border-radius: 0; background: none; }
+  .glow, .info, .progress, .state { display: none; }
+  .coverWrap { flex: 0 0 56px; width: 56px; }
+  .cover { width: 56px; height: 56px; }
+  .vinyl { width: 50px; height: 50px; }
+  .playing .vinyl { transform: translate(-92%, -50%); }
+  .changing .vinyl { transform: translate(-50%, -50%); }
+}

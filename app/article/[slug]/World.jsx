@@ -79,9 +79,7 @@ export default function World({ locations }) {
       <main className="bg-he-background h-screen">
         <div>
           <div className="top-0 left-0 z-10 absolute pt-20 text-white w-full text-center flex justify-center flex-col bg-transparent backdrop-blur-sm space-y-3">
-            <h1 className="text-2xl font-medium font-heading leading-tight">
-              Globo
-            </h1>
+            <h1 className="sr-only">Globo</h1>
             <p className="text-base leading-relaxed text-[var(--chakra-colors-text-reading)] px-5">
               Lugares que já estive, eu vou conhecer o mundo, esse é meu sonho
             </p>

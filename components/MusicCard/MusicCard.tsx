@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FiPause, FiPlay, FiSkipForward } from "react-icons/fi";
-import { clipSeconds, tracks, type Track } from "@/app/_data/music";
+import { clipSeconds, featured, tracks as rotation, type Track } from "@/app/_data/music";
+import { onPlayRequest, setNowPlaying } from "./playerBus";
 import { extractPalette } from "./palette";
 import styles from "./MusicCard.module.css";
 
@@ -17,6 +18,10 @@ type YTWindow = Window & {
   YT?: { Player: new (el: HTMLElement, o: object) => YTPlayer };
   onYouTubeIframeAPIReady?: () => void;
 };
+
+/** Rotação automática + músicas escondidas (só tocam por gatilho). */
+const tracks: Track[] = [...rotation, ...Object.values(featured)];
+const rotationSize = rotation.length;
 
 const thumb = (t: Track) => `https://i.ytimg.com/vi/${t.id}/hqdefault.jpg`;
 const maxVolume = 35;
@@ -39,6 +44,7 @@ export function MusicCard() {
   const playRef = useRef<(i: number) => void>(() => {});
   const readyRef = useRef(false);
   const currentVolumeRef = useRef(maxVolume);
+  const rotationRef = useRef(0);
   const failedRef = useRef(new Set<number>());
   const startedRef = useRef(false);
   const fadeRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -55,11 +61,13 @@ export function MusicCard() {
   }, []);
 
   const nextIndex = (from: number) => {
-    for (let step = 1; step <= tracks.length; step++) {
-      const i = (from + step) % tracks.length;
+    // Depois de uma música escondida, a rotação continua de onde estava.
+    const base = from < rotationSize ? from : rotationRef.current;
+    for (let step = 1; step <= rotationSize; step++) {
+      const i = (base + step) % rotationSize;
       if (!failedRef.current.has(i)) return i;
     }
-    return from;
+    return base;
   };
 
   const clearTimer = () => {
@@ -94,6 +102,7 @@ export function MusicCard() {
     if (swapRef.current) clearTimeout(swapRef.current);
     const load = () => {
       indexRef.current = i;
+      if (i < rotationSize) rotationRef.current = i;
       elapsedRef.current = 0;
       setIndex(i);
       currentVolumeRef.current = 0;
@@ -136,7 +145,7 @@ export function MusicCard() {
             console.warn("YouTube error", e.data, tracks[indexRef.current].id);
             // Vídeo que não pode ser incorporado: marca como falho e passa para a próxima música que funcione.
             failedRef.current.add(indexRef.current);
-            if (failedRef.current.size >= tracks.length) { setPlaying(false); return; }
+            if ([...failedRef.current].filter(i => i < rotationSize).length >= rotationSize) { setPlaying(false); return; }
             playRef.current(nextIndex(indexRef.current));
           },
         },
@@ -162,6 +171,23 @@ export function MusicCard() {
       playerRef.current = null;
     };
   }, []);
+
+  useEffect(() => setNowPlaying({ id: track.id, playing }), [track.id, playing]);
+  useEffect(() => () => setNowPlaying({ id: null, playing: false }), []);
+
+  useEffect(() => onPlayRequest(videoId => {
+    const i = tracks.findIndex(t => t.id === videoId);
+    if (i < 0) return;
+    if (!readyRef.current) {
+      // Player ainda carregando: toca assim que ficar pronto.
+      indexRef.current = i;
+      setIndex(i);
+      pendingRef.current = true;
+      setPlaying(true);
+      return;
+    }
+    playRef.current(i);
+  }), []);
 
   const toggle = useCallback(() => {
     const player = playerRef.current;
@@ -199,10 +225,13 @@ export function MusicCard() {
 
   return (
     <div
-      className={`${styles.card} ${playing ? styles.playing : ""} ${changing ? styles.changing : ""}`}
+      className={`${styles.root} ${playing ? styles.playing : ""} ${changing ? styles.changing : ""}`}
       style={{ "--c1": c1, "--c2": c2 } as React.CSSProperties}
     >
-      <div className={styles.glow} aria-hidden="true" />
+      {/* LED atrás do card: as cores da capa vazam para fora, em onda lenta. */}
+      <div className={styles.led} aria-hidden="true"><span className={styles.blobA} /><span className={styles.blobB} /></div>
+      <div className={styles.card}>
+      <div className={styles.glow} aria-hidden="true"><span className={styles.blobA} /><span className={styles.blobB} /></div>
       <div className={styles.host} ref={hostRef} aria-hidden="true" />
       <div className={styles.coverWrap}>
         <div className={styles.vinyl} aria-hidden="true" />
@@ -229,6 +258,7 @@ export function MusicCard() {
         style={{ animationDuration: `${clipSeconds}s`, animationPlayState: playing ? "running" : "paused" }}
         aria-hidden="true"
       />
+      </div>
     </div>
   );
 }

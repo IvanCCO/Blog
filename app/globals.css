@@ -244,7 +244,7 @@ html { scrollbar-width: none; -ms-overflow-style: none; }
 @media (hover: hover) and (pointer: fine) {
   [data-pen]:hover .pen-underline { background-size: 100% 2px; color: var(--pen); transition-duration: 240ms; transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
 }
-[data-pen]:focus-visible .pen-underline { background-size: 100% 2px; color: var(--pen); }
+[data-pen]:focus-visible .pen-underline, [data-pen][data-active] .pen-underline { background-size: 100% 2px; color: var(--pen); }
 @media (prefers-reduced-motion: reduce) { .pen-underline { transition: none; } }
 
 .formula-text {
@@ -385,3 +385,13 @@ pre, code, pre code, pre code span { font-family: Georgia, "Times New Roman", se
 .site-header a:focus-visible { outline: 2px solid #bca6d6; outline-offset: 5px; }
 @media (max-width: 480px) { .site-header { gap: 10px; } .site-header nav { gap: 12px; font-size: 12px; } .site-header > a { font-size: 14px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Entrada suave dos blocos (componente Rise): só opacity + transform, sem layout shift. */
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.rise-load { animation: rise 520ms cubic-bezier(0.23, 1, 0.32, 1) both; animation-delay: calc(var(--i, 0) * 70ms + 60ms); }
+.rise-view { opacity: 0; transform: translateY(12px); transition: opacity 520ms cubic-bezier(0.23, 1, 0.32, 1), transform 520ms cubic-bezier(0.23, 1, 0.32, 1); transition-delay: calc(var(--i, 0) * 70ms); }
+.rise-view[data-in] { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .rise-load { animation: none; }
+  .rise-view { opacity: 1; transform: none; transition: none; }
+}

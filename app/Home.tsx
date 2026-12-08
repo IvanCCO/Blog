@@ -7,6 +7,12 @@ import { FiGithub, FiInstagram, FiLinkedin, FiYoutube } from "react-icons/fi";
 import { BookCard } from "@/components/BookCard";
 import { brioLink, socialLinks, timeline } from "./_data/profile";
 import { books } from "./_data/books";
+import { BeerMug, BrazilFlag, SaoPauloFlag } from "@/components/BioIcons";
+import { TrackLink } from "@/components/TrackLink";
+import { featured } from "./_data/music";
+import { accents } from "./_data/palette";
+import { DreamLink } from "@/components/DreamLink";
+import { Rise } from "@/components/Rise";
 import { MusicCard } from "@/components/MusicCard/MusicCard";
 import { HoverPreviewLink } from "@/components/ui/hover-preview";
 import portrait from "@/public/myself.jpg";
@@ -20,18 +26,19 @@ export default function Home({ postsListData }: HomeProps) {
   return (
     <main className={styles.page} id="inicio">
       <section className={styles.intro} aria-labelledby="intro-title">
-        <div className={styles.introTop}>
+        <Rise mode="load" index={0} className={styles.introTop}>
           <Image src={portrait} alt="Ivan Freire" width={64} height={64} priority className={styles.avatar} />
           <div className={styles.identity}>
             <h1 id="intro-title">Ivan Freire</h1>
             <p className={styles.subtitle} data-typography-subtitle>Entre diversas contradições, curiosidades e enquadramentos</p>
           </div>
-          <div className={styles.music}><MusicCard /></div>
-        </div>
-        <div className={styles.bio}>
-          <p>Brasileiro, Paulista e Santa Cecílier (e isso já diz muito). Amo construir coisas novas, resolver problemas reais e, principalmente, aprender. Hoje, como CTO da <HoverPreviewLink href={brioLink.href} preview={brioLink.preview} target="_blank" rel="noopener noreferrer">{brioLink.text}</HoverPreviewLink>, ajudo a transformar a forma como crianças aprendem.</p>
-        </div>
-        <div className={styles.socials} aria-label="Redes sociais">
+        </Rise>
+        <div className={styles.music}><MusicCard /></div>
+        <Rise mode="load" index={1} className={styles.bio}>
+          <p><TrackLink track={featured.brasil} accent={accents.green} icon={<BrazilFlag className={styles.bioIcon} />}>Brasileiro</TrackLink>, <TrackLink track={featured.paulista} accent={accents.rose} icon={<SaoPauloFlag className={styles.bioIcon} />}>Paulista</TrackLink> e <TrackLink track={featured.santaCecilia} accent={accents.amber} icon={<BeerMug className={styles.bioIcon} />}>Santa Cecílier</TrackLink>. Amo construir coisas novas, resolver problemas reais e, principalmente, aprender. Hoje, como CTO da <HoverPreviewLink href={brioLink.href} preview={brioLink.preview} target="_blank" rel="noopener noreferrer">{brioLink.text}</HoverPreviewLink>, ajudo a transformar a forma como crianças aprendem.</p>
+          <div className={styles.dream}><DreamLink href="/world">Meu sonho é conhecer o mundo enquanto construo e inspiro pessoas.</DreamLink></div>
+        </Rise>
+        <Rise mode="load" index={2} className={styles.socials} label="Redes sociais">
           {socialLinks.map((social, index) => {
             const Icon = socialIcons[index];
             return (
@@ -41,13 +48,13 @@ export default function Home({ postsListData }: HomeProps) {
               </a>
             );
           })}
-        </div>
+        </Rise>
       </section>
 
       <section className={styles.journey} id="trajetoria" aria-label="Trajetória">
         <ol className={styles.timeline}>
-          {timeline.map(entry => (
-            <li key={entry.year}>
+          {timeline.map((entry, entryIndex) => (
+            <Rise as="li" key={entry.year} index={entryIndex}>
               <time className={styles.year} dateTime={entry.year}>{entry.year}</time>
               <div className={styles.timelineText}>
                 {entry.paragraphs.map((parts, index) => (
@@ -60,31 +67,31 @@ export default function Home({ postsListData }: HomeProps) {
                   </p>
                 ))}
               </div>
-            </li>
+            </Rise>
           ))}
         </ol>
       </section>
 
       <section id="artigos" className={styles.section} aria-labelledby="artigos-title">
-        <div className={styles.sectionHeading}>
-          <div><h2 id="artigos-title">Anotações</h2><p>Ideias, descobertas e algumas reflexões.</p></div>
+        <Rise className={styles.sectionHeading}>
+          <h2 id="artigos-title">Anotações</h2>
           <Link href="/artigos" className={styles.more} aria-label="Mais anotações: abrir todas as anotações">Mais</Link>
-        </div>
+        </Rise>
         <div className={styles.postsGrid}>
-          {postsListData.slice(0, 3).map((post, index) => (
-            <PostCard key={post._id} post={post} index={index} />
+          {postsListData.slice(0, 2).map((post, index) => (
+            <Rise key={post._id} index={index + 1}><PostCard post={post} index={index} /></Rise>
           ))}
-        {postsListData.length === 0 && <p className={styles.empty}>Novos textos em breve.</p>}
+          {postsListData.length === 0 && <p className={styles.empty}>Novos textos em breve.</p>}
         </div>
       </section>
 
       <section id="livros" className={styles.section} aria-labelledby="livros-title">
-        <div className={styles.sectionHeading}>
-          <div><h2 id="livros-title">Biblioteca</h2><p>Livros que me acompanham e deixam alguma coisa.</p></div>
+        <Rise className={styles.sectionHeading}>
+          <h2 id="livros-title">Biblioteca</h2>
           <Link href="/livros" className={styles.more} aria-label="Mais livros: abrir a biblioteca completa">Mais</Link>
-        </div>
+        </Rise>
         <div className={styles.booksGrid}>
-          {books.slice(0, 4).map(book => <BookCard key={book.id} book={book} />)}
+          {books.slice(0, 4).map((book, index) => <Rise key={book.id} index={index + 1}><BookCard book={book} /></Rise>)}
         </div>
       </section>
 

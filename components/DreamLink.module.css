@@ -1,0 +1,30 @@
+.link { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; padding: 6px 14px 6px 12px; border: 1px solid #ffffff22; border-radius: 18px; background: #ffffff0b; color: var(--chakra-colors-text-link); text-decoration: none; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms ease-out, border-color 160ms ease-out; }
+.link:focus-visible { outline: 2px solid #bca6d6; outline-offset: 4px; }
+.link:active { transform: scale(0.98); }
+.globe { flex: 0 0 auto; }
+
+/* O mundo gira no lugar: os continentes percorrem a esfera. */
+.land { animation: roll 3s linear infinite; animation-play-state: paused; }
+@keyframes roll { from { transform: translateX(0); } to { transform: translateX(-24px); } }
+
+@keyframes rainbow {
+  0%   { color: hsl(0 92% 72%); }
+  17%  { color: hsl(35 95% 66%); }
+  33%  { color: hsl(58 90% 66%); }
+  50%  { color: hsl(135 70% 66%); }
+  67%  { color: hsl(190 90% 68%); }
+  83%  { color: hsl(255 90% 78%); }
+  100% { color: hsl(330 90% 74%); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link:hover .letter, .link:focus-visible .letter { animation: rainbow 720ms linear infinite; animation-delay: calc(var(--i) * -48ms); }
+  .link:hover .land, .link:focus-visible .land { animation-play-state: running; }
+  .link:hover { background: #ffffff14; border-color: #ffffff38; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link:hover .letter, .link:focus-visible .letter { animation: none; color: hsl(190 90% 72%); }
+  .land { animation: none; }
+  .link { transition: none; }
+}
