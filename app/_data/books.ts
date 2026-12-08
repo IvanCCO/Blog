@@ -1,11 +1,14 @@
 export type BookCategory = "Tecnologia" | "Literatura" | "Negócios" | "Ideias e sociedade";
 
+/** Todo livro precisa de um link da Amazon (de preferência o de afiliado: amzn.to, a.co ou link.amazon). */
+export type AmazonUrl = `https://amzn.to/${string}` | `https://a.co/${string}` | `https://link.amazon/${string}` | `https://www.amazon.${string}`;
+
 export type Book = {
   id: string;
   title: string;
   author: string;
   imageUrl: string | null;
-  href: string | null;
+  href: AmazonUrl;
   category: BookCategory;
   sourceCommit: string;
 };
@@ -18,7 +21,7 @@ export const books: Book[] = [
     "title": "Aprendizagem Autorregulada",
     "author": "Evely Boruchovitch; Maria Aparecida Mezzalira Gomes",
     "imageUrl": "https://books.google.com/books/content?id=o9zODwAAQBAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
-    "href": null,
+    "href": "https://link.amazon/B0eAoWotq",
     "sourceCommit": "user-request-2026-12-07",
     "category": "Ideias e sociedade"
   },
@@ -27,7 +30,7 @@ export const books: Book[] = [
     "title": "Brasil: uma biografia",
     "author": "Lilia Moritz Schwarcz; Heloisa Murgel Starling",
     "imageUrl": "https://covers.openlibrary.org/b/isbn/9788535925661-L.jpg",
-    "href": null,
+    "href": "https://link.amazon/B0iNF4MuL",
     "sourceCommit": "user-request-2026-12-07",
     "category": "Ideias e sociedade"
   },
@@ -36,7 +39,7 @@ export const books: Book[] = [
     "title": "A interação da cor",
     "author": "Josef Albers",
     "imageUrl": "/books/a-interacao-da-cor.png",
-    "href": null,
+    "href": "https://link.amazon/B0dTFVTwv",
     "sourceCommit": "user-request-2026-12-07",
     "category": "Ideias e sociedade"
   },
@@ -45,7 +48,7 @@ export const books: Book[] = [
     "title": "Sidarta",
     "author": "Hermann Hesse",
     "imageUrl": "https://www.record.com.br/cdn/shop/files/fbdf8b1edb916210d436ec54c5b3ca43.jpg?v=1795740250",
-    "href": null,
+    "href": "https://link.amazon/B03zPYMoc",
     "sourceCommit": "user-request-2026-12-07",
     "category": "Literatura"
   },
@@ -54,7 +57,7 @@ export const books: Book[] = [
     "title": "O mito de Sísifo",
     "author": "Albert Camus",
     "imageUrl": "https://covers.openlibrary.org/b/isbn/9788501111647-L.jpg",
-    "href": null,
+    "href": "https://link.amazon/B0ghKSynW",
     "sourceCommit": "user-request-2026-12-07",
     "category": "Ideias e sociedade"
   },
@@ -63,7 +66,7 @@ export const books: Book[] = [
     "title": "The Elements of Typographic Style",
     "author": "Robert Bringhurst",
     "imageUrl": "https://covers.openlibrary.org/b/isbn/9780881792126-L.jpg",
-    "href": null,
+    "href": "https://link.amazon/B013kyzbt",
     "sourceCommit": "user-request-2026-12-07",
     "category": "Tecnologia"
   },
@@ -72,7 +75,7 @@ export const books: Book[] = [
     "title": "Um preço muito alto",
     "author": "Carl Hart",
     "imageUrl": "https://covers.openlibrary.org/b/isbn/9788537812648-L.jpg",
-    "href": null,
+    "href": "https://link.amazon/B050ewEbO",
     "sourceCommit": "user-request-2026-12-07",
     "category": "Ideias e sociedade"
   },
@@ -81,7 +84,7 @@ export const books: Book[] = [
     "title": "Capitães da Areia",
     "author": "Jorge Amado",
     "imageUrl": "/books/capitaes-da-areia-jose-olympio.png",
-    "href": null,
+    "href": "https://link.amazon/B0bQEIIJH",
     "sourceCommit": "user-request-2026-12-07",
     "category": "Literatura"
   },
@@ -90,7 +93,7 @@ export const books: Book[] = [
     "title": "A regra é não ter regras",
     "author": "Reed Hastings; Erin Meyer",
     "imageUrl": "https://covers.openlibrary.org/b/isbn/9786555600315-L.jpg",
-    "href": null,
+    "href": "https://link.amazon/B02DjyuNZ",
     "sourceCommit": "user-request-2026-12-07",
     "category": "Negócios"
   },
@@ -99,7 +102,7 @@ export const books: Book[] = [
     "title": "As veias abertas da América Latina",
     "author": "Eduardo Galeano",
     "imageUrl": "https://www.lpm.com.br/livros/Imagens/as_veias_abertas_da_america_latina_14x21_9788525420695_g.jpg",
-    "href": null,
+    "href": "https://link.amazon/B0apgIkKJ",
     "sourceCommit": "user-request-2026-12-07",
     "category": "Ideias e sociedade"
   },

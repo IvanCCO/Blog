@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 
 export default function Header() {
   const pathname = usePathname();
-  if (pathname === "/" || pathname === "/livros" || pathname === "/artigos") return null;
+  if (pathname === "/" || pathname === "/livros" || pathname === "/artigos" || pathname === "/world") return null;
 
   return (
     <header className="site-header">

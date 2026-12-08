@@ -16,9 +16,9 @@ export function BookCard({ book, headingLevel = 3, priority = false }: { book: B
     </>
   );
 
-  return book.href ? (
+  return (
     <a href={book.href} target="_blank" rel="noopener noreferrer sponsored" className={styles.card} data-pen style={pen.style} {...pen.handlers} aria-label={`${book.title}, de ${book.author} — ver na Amazon (nova aba)`}>
       {content}
     </a>
-  ) : <div className={styles.card} data-pen style={pen.style} {...pen.handlers}>{content}</div>;
+  );
 }

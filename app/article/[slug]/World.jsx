@@ -8,6 +8,7 @@ import "mapbox-gl/dist/mapbox-gl.css";
 import { useEffect, useLayoutEffect, useRef } from "react";
 import Head from "next/head";
 import MarkerModal from "../../../components/MarkerModal";
+import { BackLink } from "../../../components/BackLink";
 
 mapboxgl.accessToken = process.env.NEXT_PUBLIC_MAP_TOKEN;
 
@@ -83,9 +84,13 @@ export default function World({ locations }) {
       </Head>
       <main className="bg-he-background h-screen">
         <div>
-          <div className="top-0 left-0 z-10 absolute pt-20 text-white w-full text-center flex justify-center flex-col bg-transparent backdrop-blur-sm space-y-3">
+          {/* Topo fixo: "Voltar" e o texto na mesma faixa, sempre à mão mesmo com o scroll do mapa */}
+          <div className="fixed top-0 inset-x-0 z-10 px-5 py-4 text-white bg-transparent backdrop-blur-sm grid gap-2 items-center sm:grid-cols-[1fr_auto_1fr]">
+            <div className="justify-self-start">
+              <BackLink href="/" />
+            </div>
             <h1 className="sr-only">Globo</h1>
-            <p className="text-base leading-relaxed text-[var(--chakra-colors-text-reading)] px-5">
+            <p className="text-base leading-relaxed text-[var(--chakra-colors-text-reading)] sm:text-center">
               Lugares que já estive, eu vou conhecer o mundo, esse é meu sonho
             </p>
           </div>

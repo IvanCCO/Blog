@@ -22,7 +22,7 @@
   inset: 0;
   pointer-events: none;
   border-radius: inherit;
-  background: linear-gradient(90deg, #0003, #ffffff12 2%, transparent 4%, #0003 5%, #ffffff16 6%, transparent 9%);
+  background: linear-gradient(90deg, #00000026 0, #ffffff14 1.2%, transparent 3%, #0000001f 4.4%, #ffffff14 5.4%, transparent 7%);
   box-shadow: inset 0 1px 1px #ffffff26, inset -1px -1px 1px #0003;
 }
 
