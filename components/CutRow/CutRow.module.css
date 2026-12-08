@@ -33,7 +33,7 @@
 @keyframes bump { 0% { translate: 0 0; } 35% { translate: 20px 0; } 100% { translate: 0 0; } }
 
 /* O papel escuro (canvas), por cima do buraco */
-.canvas { position: absolute; left: 0; z-index: 3; pointer-events: none; display: block;
+.canvas { position: absolute; left: 0; z-index: 3; pointer-events: none; display: block; contain: strict;
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 210px), transparent calc(100% - 20px)); mask-image: linear-gradient(to bottom, #000 calc(100% - 210px), transparent calc(100% - 20px)); } /* o papel que cai some suavemente, sem ser cortado seco pela borda do canvas */
 
 /* O buraco de papel: sem sombras por dentro, só o papel claro com fibra e os anos cortados */
@@ -43,7 +43,7 @@
 .paper::before { content: ""; position: absolute; inset: 0; opacity: .5; mix-blend-mode: multiply; pointer-events: none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .48  0 0 0 0 .35  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
 
 /* Continuação da timeline: mesma grade (ano | texto) e mesmo ritmo das outras linhas, só que em tinta sobre o papel */
-.rows { --tl-year: #2b2620; --tl-text: #4b4438; --tl-link: #2b2620; --ghost-dot: #2b262050; --accent-strength: 58%; --accent-base: #000;
+.rows { --tl-year: #2b2620; --tl-text: #4b4438; --tl-link: #2b2620; --ghost-dot: #2b2620a6; --accent-strength: 58%; --accent-base: #000;
   position: relative; z-index: 2; margin: 0; padding: 30px 32px 32px; display: flex; flex-direction: column; gap: var(--chakra-space-readingGroup); }
 .row { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 24px; align-items: baseline; }
 @media (max-width: 600px) { .rows { padding: 24px 20px 26px; } .row { grid-template-columns: 48px minmax(0, 1fr); column-gap: 16px; } }

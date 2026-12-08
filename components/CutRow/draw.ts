@@ -1,5 +1,7 @@
 import type { Cloth } from "./cloth";
 
+type Ctx = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
+
 export type DrawOptions = {
   /** Largura do canvas em px CSS. */
   w: number;
@@ -19,16 +21,20 @@ export type DrawOptions = {
 };
 
 const L = [-0.3, -0.5, 0.81];
-let grain: HTMLImageElement | null = null;
+let grain: CanvasImageSource | null = null;
 let grainPattern: CanvasPattern | null = null;
-function grainFor(ctx: CanvasRenderingContext2D) {
-  if (!grain && typeof Image !== "undefined") { grain = new Image(); grain.src = "/grain.webp"; }
-  if (!grainPattern && grain && grain.complete && grain.naturalWidth) grainPattern = ctx.createPattern(grain, "repeat");
+/** Num worker não existe `Image`: o grão chega como ImageBitmap por aqui. */
+export function setGrain(src: CanvasImageSource) { grain = src; grainPattern = null; }
+function grainFor(ctx: Ctx) {
+  if (!grain && typeof Image !== "undefined") { const img = new Image(); img.src = "/grain.webp"; grain = img; }
+  const g = grain as (HTMLImageElement | ImageBitmap | null);
+  const loading = typeof HTMLImageElement !== "undefined" && g instanceof HTMLImageElement && !g.complete; // num worker não existe HTMLImageElement
+  if (!grainPattern && g && !loading) grainPattern = ctx.createPattern(g, "repeat");
   return grainPattern;
 }
 
 /** Desenha o papel: preto na frente, branco no verso, normais suavizadas, miolo branco na borda cortada e sombra macia no buraco. */
-export function drawCloth(ctx: CanvasRenderingContext2D, cloth: Cloth, o: DrawOptions) {
+export function drawCloth(ctx: Ctx, cloth: Cloth, o: DrawOptions) {
   const dpr = ctx.canvas.width / o.w;
   const front = o.front ?? [22, 20, 29];
   const back = o.back ?? [244, 238, 224];
@@ -126,7 +132,9 @@ export function drawCloth(ctx: CanvasRenderingContext2D, cloth: Cloth, o: DrawOp
     ctx.globalCompositeOperation = "source-atop";
     ctx.globalAlpha = 0.016 * (o.alpha ?? 1);
     ctx.fillStyle = gp;
-    ctx.scale(200 / (grain?.naturalWidth || 200), 200 / (grain?.naturalHeight || 200));
+    const gw = (grain as { naturalWidth?: number; width?: number } | null);
+    const gsize = gw?.naturalWidth ?? gw?.width ?? 200;
+    ctx.scale(200 / gsize, 200 / gsize);
     ctx.fillRect(0, 0, o.w * 2, o.canvasH * 2);
     ctx.restore();
   }

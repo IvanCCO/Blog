@@ -22,6 +22,8 @@ export type ClothOptions = {
   air?: number;
   /** Atrito interno: cada partícula mistura sua velocidade com a dos vizinhos (0 a 0.3). Mata o tremor de uma célula. */
   viscosity?: number;
+  /** Iterações de restrição por passo (padrão 7). */
+  iters?: number;
 };
 
 type Link = { a: number; b: number; rest: number; k: number; alive: boolean; structural: boolean };
@@ -57,6 +59,8 @@ export class Cloth {
   gravity: number;
   air: number;
   viscosity: number;
+  /** Iterações de restrição por passo; pode baixar em tempo de execução se o aparelho não aguentar. */
+  iters: number;
   private vxs = new Float32Array(0);
   private vys = new Float32Array(0);
   private vzs = new Float32Array(0);
@@ -84,6 +88,7 @@ export class Cloth {
     this.gravity = o.gravity ?? 1700;
     this.air = o.air ?? 0.15;
     this.viscosity = o.viscosity ?? 0;
+    this.iters = o.iters ?? 7;
     this.vxs = new Float32Array(this.n); this.vys = new Float32Array(this.n); this.vzs = new Float32Array(this.n);
     this.floorY = o.h + 300;
     const n = this.n;
@@ -261,7 +266,7 @@ export class Cloth {
     const act = this.active, la = this.la, lb = this.lb, lrest = this.lrest, lk = this.lk, lstruct = this.lstruct;
     const X = this.x, Y = this.y, Z = this.z, pinned = this.pinned, stat = this.isStatic, gone = this.gone;
     const bend = this.bend;
-    for (let it = 0; it < 7; it++) {
+    for (let it = 0; it < this.iters; it++) {
       for (let q = 0; q < act.length; q++) {
         const id = act[q], a = la[id], b = lb[id];
         if (gone[a] || gone[b]) continue;

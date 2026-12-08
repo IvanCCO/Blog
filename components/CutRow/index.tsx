@@ -3,20 +3,15 @@
 import { forwardRef, useCallback, useEffect, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import type { TimelineYear } from "@/app/_data/profile";
 import { TimelineBody } from "@/components/TimelineBody";
-import { Cloth } from "./cloth";
-import { drawCloth } from "./draw";
+import { createDriver, type SimDriver } from "./driver";
+import { FALL_PAD, OFFSET } from "./sim";
 import styles from "./CutRow.module.css";
 
 export const H = 196; // altura mínima do espaço aberto (px)
 export const REST_Y = 10; // altura da regra tracejada (px)
-const OFFSET = 11; // margem acima da regra dentro do canvas (px)
-const FALL_PAD = 300; // espaço extra embaixo do canvas, para o papel cair
 const GROW_MS = 520; // o espaço abre antes de o papel poder ser cortado
 
 type State = "idle" | "cutting" | "falling" | "open";
-
-/** Papel que se corta de verdade: tecido simulado com atrito interno, malha relaxada ao desenhar. */
-const PAPER = { relax: 2, cloth: { bend: 0.3, air: 0.2, viscosity: 0.2 } } as const;
 
 export const Shears = forwardRef<SVGSVGElement, { className?: string }>(function Shears({ className }, ref) {
   return (
@@ -51,8 +46,7 @@ export function CutRow({ label, entries }: { label: string; entries: TimelineYea
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const shearsRef = useRef<SVGSVGElement>(null);
-  const clothRef = useRef<Cloth | null>(null);
-  const raf = useRef<number | null>(null);
+  const driverRef = useRef<SimDriver | null>(null);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const sim = useRef({
     w: 760, ready: false, holding: false, finished: false,
@@ -93,59 +87,21 @@ export function CutRow({ label, entries }: { label: string; entries: TimelineYea
     setOpenH(h);
     return h;
   };
-  const paint = (alpha = 1) => {
-    const canvas = canvasRef.current, cloth = clothRef.current;
-    if (!canvas || !cloth) return;
-    const ctx = canvas.getContext("2d");
-    if (ctx) drawCloth(ctx, cloth, { w: sim.current.w, canvasH: OFFSET + dims.current.sheetH + FALL_PAD, offsetY: OFFSET, alpha, relax: PAPER.relax });
-  };
-  const clearCanvas = () => { const c = canvasRef.current; c?.getContext("2d")?.clearRect(0, 0, c.width, c.height); };
-  const newCloth = () => {
+  /** Cria a simulação (em worker, se der) com a largura atual e a altura do buraco. */
+  const makeDriver = () => {
     const stage = stageRef.current, canvas = canvasRef.current;
     if (!stage || !canvas) return;
     const w = Math.round(stage.getBoundingClientRect().width) || 760;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    const ch = OFFSET + dims.current.sheetH + FALL_PAD;
-    canvas.style.width = `${w}px`; canvas.style.height = `${ch}px`;
-    canvas.width = Math.round(w * dpr); canvas.height = Math.round(ch * dpr);
     sim.current.w = w;
-    clothRef.current = new Cloth({ w, h: dims.current.sheetH, ...PAPER.cloth });
-  };
-
-  const startLoop = () => {
-    if (raf.current) return;
-    let last = performance.now();
-    let acc = 0;
-    const FIXED = 1 / 120;
-    const tick = (now: number) => {
-      const s = sim.current, cloth = clothRef.current;
-      if (!cloth) { raf.current = null; return; }
-      acc += Math.min(0.05, (now - last) / 1000); last = now;
-      // as lâminas relaxam quando a tesoura para
-      if (!s.finished && now - s.lastMove > 120) setBlades(0);
-      let steps = 0;
-      // medição opcional (só se a página definir window.__cutPerf = []): tempo de simulação e de desenho por quadro
-      const perf = (window as unknown as { __cutPerf?: number[][] }).__cutPerf;
-      const t0 = perf ? performance.now() : 0;
-      while (acc >= FIXED && steps++ < 8) { cloth.step(FIXED); acc -= FIXED; }
-      const t1 = perf ? performance.now() : 0;
-      paint();
-      if (perf) perf.push([t1 - t0, performance.now() - t1, steps]);
-      if (s.finished) {
-        if (!cloth.freeCount() || now - s.fallStart > 6500) {
-          cloth.dismissFree();
-          paint();
-          raf.current = null;
-          go("open");
-          return;
-        }
-      } else {
-        s.quiet = s.holding || cloth.isMoving() ? 0 : s.quiet + 1;
-        if (s.quiet > 40) { raf.current = null; return; } // sossegou: para de simular até o próximo toque
+    driverRef.current?.dispose();
+    driverRef.current = createDriver(canvas, w, dims.current.sheetH, e => {
+      if (e.type === "open") go("open");
+      else {
+        // medição opcional (só se a página definir window.__cutPerf = []): tempo de simulação e de desenho por quadro
+        const perf = (window as unknown as { __cutPerf?: number[][] }).__cutPerf;
+        perf?.push(e.values);
       }
-      raf.current = requestAnimationFrame(tick);
-    };
-    raf.current = requestAnimationFrame(tick);
+    });
   };
 
   const begin = () => {
@@ -155,15 +111,15 @@ export function CutRow({ label, entries }: { label: string; entries: TimelineYea
     const s = sim.current;
     s.ready = false; s.finished = false; s.quiet = 0;
     setReady(false);
-    newCloth();
+    makeDriver();
     later(() => {
       s.ready = true;
       setReady(true);
       // o que foi cortado enquanto o espaço ainda abria corta agora, de uma vez
-      const cloth = clothRef.current;
-      if (cloth) for (const [a, b, c, d] of s.pending) cloth.cut(a, b, c, d);
+      const driver = driverRef.current;
+      if (driver) for (const seg of s.pending) driver.cut(seg);
       s.pending = [];
-      paint(); startLoop();
+      driver?.start(s.holding);
     }, GROW_MS);
   };
 
@@ -172,9 +128,8 @@ export function CutRow({ label, entries }: { label: string; entries: TimelineYea
     if (s.finished) return;
     s.finished = true; s.holding = false; s.fallStart = performance.now();
     setBlades(0);
-    clothRef.current?.cut(s.x - 4, 0, s.w + 8, 0, 1.6);
+    driverRef.current?.finish(s.x);
     go("falling");
-    startLoop();
   };
 
   /** Move a tesoura para (x, y) em coordenadas da folha e corta o caminho percorrido. */
@@ -186,7 +141,6 @@ export function CutRow({ label, entries }: { label: string; entries: TimelineYea
       if (Math.hypot(rx - s.downX, ry - s.downY) < 6) return;
       begin();
     }
-    const cloth = clothRef.current;
     if (s.finished || stateRef.current !== "cutting") return;
     const w = s.w;
     const x = Math.max(s.x, Math.max(0, Math.min(w, rx))); // a tesoura só avança
@@ -197,7 +151,7 @@ export function CutRow({ label, entries }: { label: string; entries: TimelineYea
     // o segmento percorrido vira corte (um tico mais longo, para não deixar fio inteiro no encontro)
     const ux = dx / d, uy = dy / d;
     const seg: [number, number, number, number] = [s.x - ux * 0.6, s.y - uy * 0.6, x + ux * 0.6, y + uy * 0.6];
-    if (s.ready && cloth) { cloth.cut(...seg); startLoop(); }
+    if (s.ready && driverRef.current) driverRef.current.cut(seg);
     else s.pending.push(seg);
     s.x = x; s.y = y;
     s.lastMove = performance.now();
@@ -222,6 +176,7 @@ export function CutRow({ label, entries }: { label: string; entries: TimelineYea
     const [dx, dy] = stageXY(e);
     sim.current.holding = true; sim.current.pointerId = e.pointerId; sim.current.moved = false;
     sim.current.downX = dx; sim.current.downY = dy;
+    driverRef.current?.setHolding(true);
   };
   const onMove = (e: RPointerEvent<HTMLDivElement>) => {
     if (!sim.current.holding || e.pointerId !== sim.current.pointerId) return;
@@ -231,6 +186,7 @@ export function CutRow({ label, entries }: { label: string; entries: TimelineYea
   const onRelease = (e: RPointerEvent<HTMLDivElement>) => {
     if (e.pointerId !== sim.current.pointerId) return;
     sim.current.holding = false;
+    driverRef.current?.setHolding(false);
     setBlades(0);
     // soltou sem arrastar: só lembra que é para puxar a tesoura
     if (stateRef.current === "idle") { setBump(true); later(() => setBump(false), 700); }
@@ -254,7 +210,7 @@ export function CutRow({ label, entries }: { label: string; entries: TimelineYea
   useEffect(() => {
     resetScissors();
     const list = timers.current;
-    return () => { list.forEach(clearTimeout); if (raf.current) cancelAnimationFrame(raf.current); };
+    return () => { list.forEach(clearTimeout); driverRef.current?.dispose(); driverRef.current = null; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
