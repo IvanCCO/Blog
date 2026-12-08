@@ -1,0 +1,268 @@
+export type BookCategory = "Tecnologia" | "Literatura" | "Negócios" | "Ideias e sociedade";
+
+export type Book = {
+  id: string;
+  title: string;
+  author: string;
+  imageUrl: string | null;
+  href: string | null;
+  category: BookCategory;
+  sourceCommit: string;
+};
+
+// Recovered from both generations of Suggestions.tsx in Git history.
+// Translated names of the same work are deduplicated; reading status is unknown.
+export const books: Book[] = [
+  {
+    "id": "previsivelmente-irracional",
+    "title": "Previsivelmente irracional",
+    "author": "Dan Ariely",
+    "imageUrl": "https://m.media-amazon.com/images/I/81cbXYZBbTL._SL1500_.jpg",
+    "href": "https://amzn.to/3ElLzmU",
+    "sourceCommit": "1b75695",
+    "category": "Ideias e sociedade"
+  },
+  {
+    "id": "domain-driven-design",
+    "title": "Domain-Driven Design",
+    "author": "Eric Evans",
+    "imageUrl": "https://m.media-amazon.com/images/I/61aIS4n2jZL._SL1000_.jpg",
+    "href": "https://amzn.to/3Oup6WF",
+    "sourceCommit": "1b75695",
+    "category": "Tecnologia"
+  },
+  {
+    "id": "codigo-a-vida-secreta-dos-computadores",
+    "title": "Código: A Vida Secreta dos Computadores",
+    "author": "Charles Petzold",
+    "imageUrl": "https://m.media-amazon.com/images/I/51EQYgFpYtL._SL1359_.jpg",
+    "href": "https://amzn.to/4iAM8Zm",
+    "sourceCommit": "1b75695",
+    "category": "Tecnologia"
+  },
+  {
+    "id": "a-startup-enxuta",
+    "title": "A startup enxuta",
+    "author": "Eric Ries",
+    "imageUrl": "https://m.media-amazon.com/images/I/71KJRfm0pGL._SL1500_.jpg",
+    "href": "https://amzn.to/3CUvF2r",
+    "sourceCommit": "1b75695",
+    "category": "Negócios"
+  },
+  {
+    "id": "a-morte-de-ivan-ilitch",
+    "title": "A morte de Ivan Ilitch",
+    "author": "Lev Tolstoi",
+    "imageUrl": "https://m.media-amazon.com/images/I/61zgVBVoqqL._SL1500_.jpg",
+    "href": "https://amzn.to/4ivwC0K",
+    "sourceCommit": "1b75695",
+    "category": "Literatura"
+  },
+  {
+    "id": "de-zero-a-um",
+    "title": "De zero a um",
+    "author": "Peter Thiel",
+    "imageUrl": "https://m.media-amazon.com/images/I/71nURqHifwL._SL1500_.jpg",
+    "href": "https://amzn.to/4hHGgfX",
+    "sourceCommit": "1b75695",
+    "category": "Negócios"
+  },
+  {
+    "id": "as-seis-licoes",
+    "title": "As seis lições",
+    "author": "Ludwig von Mises",
+    "imageUrl": "https://m.media-amazon.com/images/I/71M-fsD472L._SL1500_.jpg",
+    "href": "https://amzn.to/3X2A5LD",
+    "sourceCommit": "e1002ae",
+    "category": "Ideias e sociedade"
+  },
+  {
+    "id": "traction-how-any-startup-can-achieve-explosive-customer-growth",
+    "title": "Traction: How Any Startup Can Achieve Explosive Customer Growth",
+    "author": "Gabriel Weinberg",
+    "imageUrl": "https://m.media-amazon.com/images/I/81zyjfthhcL._SL1500_.jpg",
+    "href": "https://amzn.to/4e7gWOo",
+    "sourceCommit": "e1002ae",
+    "category": "Negócios"
+  },
+  {
+    "id": "originais",
+    "title": "Originais",
+    "author": "Adam Grant",
+    "imageUrl": "https://m.media-amazon.com/images/I/810b-Dg3SfL._SL1500_.jpg",
+    "href": "https://amzn.to/40IU4BB",
+    "sourceCommit": "eb74e42",
+    "category": "Ideias e sociedade"
+  },
+  {
+    "id": "como-fazer-amigos-e-influenciar-pessoas",
+    "title": "Como fazer amigos e influenciar pessoas",
+    "author": "Dale Carnegie",
+    "imageUrl": "https://m.media-amazon.com/images/I/71x-i7sKSvL._SL1500_.jpg",
+    "href": "https://amzn.to/4jFaeCY",
+    "sourceCommit": "eb74e42",
+    "category": "Ideias e sociedade"
+  },
+  {
+    "id": "dotcom-secrets",
+    "title": "Dotcom Secrets",
+    "author": "Russell Brunson",
+    "imageUrl": "https://m.media-amazon.com/images/I/81OtGeBZ5BL._SL1500_.jpg",
+    "href": "https://amzn.to/487lToK",
+    "sourceCommit": "7ac8416",
+    "category": "Negócios"
+  },
+  {
+    "id": "o-ato-criativo",
+    "title": "O ato criativo",
+    "author": "Rick Rubin",
+    "imageUrl": "https://m.media-amazon.com/images/I/91uvoWVqhuL._SL1500_.jpg",
+    "href": "https://amzn.to/4id0CP6",
+    "sourceCommit": "7ac8416",
+    "category": "Ideias e sociedade"
+  },
+  {
+    "id": "entendendo-algoritmos",
+    "title": "Entendendo Algoritmos",
+    "author": "Aditya Y. Bhargava",
+    "imageUrl": "https://m.media-amazon.com/images/I/71Vkg7GfPFL._SL1296_.jpg",
+    "href": "https://amzn.to/3CTKTV5",
+    "sourceCommit": "7ac8416",
+    "category": "Tecnologia"
+  },
+  {
+    "id": "how-to-write-copy-that-sells",
+    "title": "How to Write Copy That Sells",
+    "author": "Ray Edwards",
+    "imageUrl": "https://taxco-bucket.s3.us-east-2.amazonaws.com/default/books/how-to-write-copy.png",
+    "href": "https://amzn.to/4eyLoRN",
+    "sourceCommit": "f4b8d35",
+    "category": "Negócios"
+  },
+  {
+    "id": "the-best-story-wins",
+    "title": "The Best Story Wins",
+    "author": "Matthew Luhn",
+    "imageUrl": "https://m.media-amazon.com/images/I/7148pdpPhJL._SL1500_.jpg",
+    "href": "https://amzn.to/3A11yor",
+    "sourceCommit": "5a05140",
+    "category": "Negócios"
+  },
+  {
+    "id": "guia-do-mochileiro-das-galaxias",
+    "title": "Guia do Mochileiro das Galáxias",
+    "author": "Douglas Adams",
+    "imageUrl": "https://m.media-amazon.com/images/I/81s2iRXDDSL._SL1500_.jpg",
+    "href": "https://amzn.to/3T4Iv2Q",
+    "sourceCommit": "bff6567",
+    "category": "Literatura"
+  },
+  {
+    "id": "mostre-seu-trabalho",
+    "title": "Mostre seu trabalho!",
+    "author": "Austin Kleon",
+    "imageUrl": "https://m.media-amazon.com/images/I/71vKQ7MJm-L._SL1500_.jpg",
+    "href": "https://amzn.to/4dUwGF4",
+    "sourceCommit": "bff6567",
+    "category": "Ideias e sociedade"
+  },
+  {
+    "id": "the-millionaire-fastlane",
+    "title": "The Millionaire Fastlane",
+    "author": "M. J. DeMarco",
+    "imageUrl": "https://m.media-amazon.com/images/I/616BYPbOCyL._SL1500_.jpg",
+    "href": "https://amzn.to/3YEnpvW",
+    "sourceCommit": "a6e3fa9",
+    "category": "Negócios"
+  },
+  {
+    "id": "design-patterns",
+    "title": "Design Patterns",
+    "author": "Erich Gamma",
+    "imageUrl": "/books/design-patterns.webp",
+    "href": "https://amzn.to/4cJj7H9",
+    "sourceCommit": "a6e3fa9",
+    "category": "Tecnologia"
+  },
+  {
+    "id": "how-to-take-smart-notes",
+    "title": "How to take smart notes",
+    "author": "Sönke Ahrens",
+    "imageUrl": "https://m.media-amazon.com/images/I/71nRKaywvrL._SL1500_.jpg",
+    "href": "https://amzn.to/3SLvw5W",
+    "sourceCommit": "9556270",
+    "category": "Ideias e sociedade"
+  },
+  {
+    "id": "programador-pragmatico",
+    "title": "Programador Pragmático",
+    "author": "Andrew Hunt",
+    "imageUrl": "https://m.media-amazon.com/images/I/61ztlXgCmpL._SL1500_.jpg",
+    "href": "https://amzn.to/3T6fELP",
+    "sourceCommit": "578db98",
+    "category": "Tecnologia"
+  },
+  {
+    "id": "codigo-limpo",
+    "title": "Código Limpo",
+    "author": "Robert C. Martin",
+    "imageUrl": "https://m.media-amazon.com/images/I/51E2055ZGUL._SL1000_.jpg",
+    "href": "https://amzn.to/4dkt3bb",
+    "sourceCommit": "578db98",
+    "category": "Tecnologia"
+  },
+  {
+    "id": "12-rules-for-life",
+    "title": "12 Rules for Life",
+    "author": "Jordan Peterson",
+    "imageUrl": "https://images-na.ssl-images-amazon.com/images/I/71YYF%2B1ZGSL.jpg",
+    "href": "https://a.co/d/cpErzB2",
+    "sourceCommit": "151faed",
+    "category": "Ideias e sociedade"
+  },
+  {
+    "id": "i-robot",
+    "title": "I, Robot",
+    "author": "Isaac Asimov",
+    "imageUrl": "/books/i-robot.webp",
+    "href": "https://a.co/d/eAjBaLp",
+    "sourceCommit": "151faed",
+    "category": "Literatura"
+  },
+  {
+    "id": "sapiens",
+    "title": "Sapiens",
+    "author": "Yuval Harari",
+    "imageUrl": "https://media.s-bol.com/36zOVvQ41qzx/831x1200.jpg",
+    "href": "https://a.co/d/9rdOTjt",
+    "sourceCommit": "151faed",
+    "category": "Ideias e sociedade"
+  },
+  {
+    "id": "l-etranger",
+    "title": "L'Étranger",
+    "author": "Albert Camus",
+    "imageUrl": "https://i.pinimg.com/originals/6f/fa/4e/6ffa4ecd1931e36640110d801f4e8483.jpg",
+    "href": "https://a.co/d/b883Z8D",
+    "sourceCommit": "0755ca5",
+    "category": "Literatura"
+  },
+  {
+    "id": "sobrevivendo-no-inferno",
+    "title": "Sobrevivendo no Inferno",
+    "author": "Racionais",
+    "imageUrl": "https://img.travessa.com.br/livro/GR/61/61a2d994-da97-4ec5-89dc-1ef959d840cb.jpg",
+    "href": "https://a.co/d/2b2vOq9",
+    "sourceCommit": "0755ca5",
+    "category": "Literatura"
+  },
+  {
+    "id": "brave-new-world",
+    "title": "Brave new world",
+    "author": "Aldous Huxley",
+    "imageUrl": "https://1.bp.blogspot.com/-VKwWtOtDJ08/UGhCP917HrI/AAAAAAAAATM/7Hpd2RlO5-M/s1600/Brave+new+world.jpg",
+    "href": "https://a.co/d/7pkSXF1",
+    "sourceCommit": "269f802",
+    "category": "Literatura"
+  }
+];

@@ -24,9 +24,11 @@ Follow `AGENTS.MD` for repository-specific command restrictions.
 
 - `posts/`: MDX articles and their frontmatter.
 - `public/internal_posts/`: local article images; use optimized WebP assets.
-- `app/_data/profile.ts`: social links, timeline and book recommendations.
+- `app/_data/profile.ts`: social links and timeline.
+- `app/_data/books.ts`: book catalog recovered from Git history.
+- `/livros` and `/artigos`: complete galleries, linked from the home’s previews.
 - `app/Home.tsx` and `app/Home.module.css`: the single-page home.
-- `components/HorizontalShelf.tsx`: accessible, horizontally scrolling shelves.
+- `components/BookCard.tsx`: shared book cards for the home and full library.
 - Typography: Lora for titles and subtitles, Georgia for reading. Only Lora is
   downloaded; Georgia uses the system serif fallback where unavailable.
 - React Grab loads only in development, after hydration so a slow external script

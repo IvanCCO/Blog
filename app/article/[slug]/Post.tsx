@@ -5,7 +5,6 @@ import MarkdownFormatter from "../../../components/MarkdownFormatter";
 
 import { Box, Skeleton, SkeletonCircle, SkeletonText } from "@chakra-ui/react";
 import ProgressBar from "../../../components/ProgressBar";
-import { TopicTag } from "../../../components/TopicTag";
 import { ImageBlock } from "./ImageBlock";
 import { ProfileRow } from "./ProfileRow";
 import { Post as PostType } from 'contentlayer/generated'
@@ -33,24 +32,6 @@ export default function Post({ postData }: PostProps) {
         <ProgressBar />
         <main className="main space-y-2 px-default-width md:px-44 sm:px-28 lg:px-52 xl:px-72 2xl:px-[30rem] 3xl:px-[36rem] bg-he-background">
           <div className="space-y-4">
-            <div className="w-fit">
-              {article ? (
-                <TopicTag
-                  color={article.tagColor}
-                  variant="solid"
-                  title={article.tag}
-                />
-              ) : (
-                <Skeleton
-                  startColor="pink.500"
-                  endColor="orange.500"
-                  height={"20px"}
-                  w={"80px"}
-                  rounded={"full"}
-                />
-              )}
-            </div>
-
             {article ? (
               <>
                 <h1 className="text-xl sm:text-2xl md:text-3xl text-white font-semibold">
