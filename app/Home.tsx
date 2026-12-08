@@ -3,10 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { PostCard, type PostCardData } from "@/components/PostCard";
-import { FiGithub, FiInstagram, FiLinkedin, FiYoutube } from "react-icons/fi";
+import { FiGithub, FiInstagram, FiLinkedin, FiScissors, FiYoutube } from "react-icons/fi";
 import { BookCard } from "@/components/BookCard";
 import { brioLink, socialLinks, timeline } from "./_data/profile";
 import { books } from "./_data/books";
+import { labItems } from "./_data/lab";
+import { LabGallery } from "@/components/LabGallery";
 import { BeerMug, BrazilFlag, SaoPauloFlag } from "@/components/BioIcons";
 import { TrackLink } from "@/components/TrackLink";
 import { featured } from "./_data/music";
@@ -53,7 +55,12 @@ export default function Home({ postsListData }: HomeProps) {
 
       <section className={styles.journey} id="trajetoria" aria-label="Trajetória">
         <ol className={styles.timeline}>
-          {timeline.map((entry, entryIndex) => (
+          {timeline.map((entry, entryIndex) => "cut" in entry ? (
+            <Rise as="li" key={`cut-${entryIndex}`} index={entryIndex} className={styles.cut}>
+              <FiScissors aria-hidden="true" size={13} />
+              <span>{entry.cut}</span>
+            </Rise>
+          ) : (
             <Rise as="li" key={entry.year} index={entryIndex}>
               <time className={styles.year} dateTime={entry.year}>{entry.year}</time>
               <div className={styles.timelineText}>
@@ -95,9 +102,15 @@ export default function Home({ postsListData }: HomeProps) {
         </div>
       </section>
 
-      <footer className={styles.footer}>
-        <span>Feito com curiosidade, por Ivan Freire.</span>
-      </footer>
+      <section id="lab" className={styles.section} aria-labelledby="lab-title">
+        <Rise className={`${styles.sectionHeading} ${styles.labHeading}`}>
+          <h2 id="lab-title">Laboratório</h2>
+        </Rise>
+        <div className={styles.labGallery}>
+          <Rise><LabGallery items={labItems} /></Rise>
+        </div>
+      </section>
+
     </main>
   );
 }

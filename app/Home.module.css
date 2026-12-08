@@ -22,12 +22,14 @@
 .journey { position: relative; z-index: 2; scroll-margin-top: 32px; }
 .timeline { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--chakra-space-readingGroup); }
 .timeline li { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 24px; align-items: baseline; }
+.timeline li.cut { display: flex; align-items: center; justify-content: center; gap: 12px; color: #7d7688; font-size: var(--chakra-fontSizes-caption); line-height: 1.5; text-align: center; }
+.cut::before, .cut::after { content: ""; flex: 1 1 0; min-width: 16px; border-top: 1px dashed #ffffff1f; }
+.cut svg { flex: 0 0 auto; }
 .year { color: var(--chakra-colors-text-primary); font-family: var(--font-heading), Georgia, serif; font-size: var(--chakra-fontSizes-md); font-weight: 600; line-height: var(--chakra-lineHeights-reading); font-variant-numeric: lining-nums tabular-nums; }
 .timelineText { max-width: 62ch; font-size: var(--chakra-fontSizes-md); line-height: var(--chakra-lineHeights-reading); color: var(--chakra-colors-text-reading); }
 .timelineText p + p { margin-top: var(--chakra-space-readingParagraph); }
 .timelineText a { color: var(--chakra-colors-text-link); text-decoration: underline; text-decoration-color: #a48ab8; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .empty { color: #a39aaf; padding: 24px 0; }
-.footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 15px; padding-top: 24px; border-top: 1px solid #ffffff12; font-size: var(--chakra-fontSizes-caption); color: var(--chakra-colors-text-secondary); }
 @media (hover: hover) and (pointer: fine) { .socials a:hover, .timeline a:hover { color: #eee5f8; } }
 @media (max-width: 760px) { .music { position: fixed; top: 16px; right: 16px; z-index: 20; } }
 @media (max-width: 600px) { .page { width: calc(100% - 40px); padding-top: 40px; gap: 48px; } .introTop { grid-template-columns: 64px minmax(0, 1fr); gap: 16px; } .intro h1 { font-size: 27px; }  .socials { gap: 10px 17px; } .timeline li { grid-template-columns: 48px minmax(0, 1fr); column-gap: 16px; } }
@@ -35,7 +37,10 @@
 .section { min-width: 0; scroll-margin-top: 32px; }
 .sectionHeading { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
 .sectionHeading h2 { font-size: 22px; font-weight: 500; line-height: 1.4; }
+.labHeading { justify-content: center; }
 .more { flex-shrink: 0; color: #baacc8; font-size: 14px; text-decoration: none; }
 .postsGrid { --cover-ratio: 16 / 9; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 20px; }
 .booksGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; align-items: start; }
+.labGallery { position: relative; left: 50%; width: min(1120px, calc(100vw - 48px)); transform: translateX(-50%); }
+@media (max-width: 600px) { .labGallery { width: calc(100vw - 40px); } }
 @media (max-width: 600px) { .postsGrid { gap: 24px 16px; } .booksGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; } }

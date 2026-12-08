@@ -27,5 +27,7 @@ a.link.link {
 .card { font-family: Georgia, "Times New Roman", serif; }
 .image { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #25202e; border-bottom: 1px solid #ffffff12; }
 .image img { object-fit: cover; }
+.thumb { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
 .title { display: block; font-family: var(--font-heading), Georgia, serif; font-size: var(--chakra-fontSizes-cardTitle); font-weight: 500; line-height: 1.5; color: var(--chakra-colors-text-primary); }
 .description { margin-top: 6px; font-size: var(--chakra-fontSizes-caption); line-height: 1.6; color: var(--chakra-colors-text-reading); }

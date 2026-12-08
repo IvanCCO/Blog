@@ -12,6 +12,8 @@ export type LinkPreviewData = {
   image?: string;
   icon?: string;
   color?: string;
+  /** Vídeo do YouTube que toca (mudo) dentro do preview, enquanto ele está aberto. */
+  video?: { id: string; start?: number };
 };
 
 type HoverPreviewLinkProps = ComponentPropsWithoutRef<"a"> & {
@@ -80,7 +82,19 @@ export function HoverPreviewLink({ href, preview, children, className, style, ..
             },
           }}
         >
-          {preview.image && failedImage !== preview.image && (
+          {preview.video ? (
+            <div className={styles.image}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className={styles.thumb} src={`https://i.ytimg.com/vi/${preview.video.id}/hqdefault.jpg`} alt="" />
+              <iframe
+                className={styles.video}
+                title={preview.title}
+                src={`https://www.youtube.com/embed/${preview.video.id}?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&modestbranding=1&start=${preview.video.start ?? 0}`}
+                allow="autoplay; encrypted-media"
+                tabIndex={-1}
+              />
+            </div>
+          ) : preview.image && failedImage !== preview.image && (
             <div className={styles.image}>
               <Image
                 src={preview.image}

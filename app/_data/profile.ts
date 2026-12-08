@@ -10,44 +10,71 @@ export const socialLinks = [
 
 type TimelinePart = { text: string; href?: string; preview?: LinkPreviewData };
 type TimelineYear = { year: string; paragraphs: TimelinePart[][] };
+/** Uma "linha de corte" entre períodos da timeline (brincadeira). */
+type TimelineCut = { cut: string };
+export type TimelineEntry = TimelineYear | TimelineCut;
 
-export const timeline: TimelineYear[] = [
+const link = (text: string, href: string, preview: LinkPreviewData): TimelinePart => ({ text, href, preview });
+
+export const timeline: TimelineEntry[] = [
+  {
+    year: "2026",
+    paragraphs: [[
+      { text: "Decidi cair no empreendedorismo e entrei na " },
+      link("Brio", "https://brioeducacional.com.br", { title: "Brio Educação", description: "Aprendizagem personalizada dentro da sala de aula. E é muito divertido.", image: "/previews/brio-team.jpg", icon: "/previews/brio-icon.png", color: "#6ea0ff" }),
+      { text: ". É muito divertido." },
+    ]],
+  },
+  {
+    year: "2025",
+    paragraphs: [[
+      { text: "Entendi que " },
+      link("podia fazer qualquer coisa", "https://www.youtube.com/watch?v=0E_SikfkySQ", { title: "Minha trajetória", description: "O vídeo que fiz para me expressar em vez de competir.", video: { id: "0E_SikfkySQ" }, color: "#e9b977" }),
+      { text: ", fui me " },
+      link("desafiar ao máximo", "https://www.youtube.com/watch?v=Cye6k7CyhEU&t=1s", { title: "Por que você deveria fugir da competição?", description: "Criar em vez de competir: o vídeo.", video: { id: "Cye6k7CyhEU", start: 1 }, color: "#9dd6bd" }),
+      { text: " e " },
+      link("vivi com intensidade", "https://www.linkedin.com/feed/update/urn:li:activity:7346187152038187008/", { title: "Post no LinkedIn", description: "Veja o post no LinkedIn.", color: "#f0a8ac" }),
+      { text: "." },
+    ]],
+  },
   {
     year: "2024",
-    paragraphs: [
-      [
-        { text: "Criei o " },
-        { text: "KindleTwoNotion", href: "https://kindletwonotion.com", preview: { title: "KindleTwoNotion", description: "Destaques e anotações do Kindle organizados no Notion.", image: "/previews/kindletwonotion.png", icon: "/previews/kindletwonotion-icon.jpg", color: "#e9b977" } },
-        { text: " para levar meus destaques e anotações do Kindle ao Notion." },
-      ],
-      [
-        { text: "Na faculdade, participei do " },
-        { text: "South’s Eagles", href: "https://github.com/orgs/South-s-Eagles/repositories", preview: { title: "South’s Eagles", color: "#9dd6bd", description: "Repositórios do projeto que conecta sensores e dados para acompanhar níveis de estresse." } },
-        { text: ", conectando sensores e dados para acompanhar níveis de estresse." },
-      ],
-    ],
+    paragraphs: [[
+      { text: "Criei o " },
+      link("KindleTwoNotion", "https://kindletwonotion.com", { title: "KindleTwoNotion", description: "Destaques e anotações do Kindle organizados no Notion.", image: "/previews/kindletwonotion.png", icon: "/previews/kindletwonotion-icon.jpg", color: "#e9b977" }),
+      { text: ", um " },
+      link("bot de Valorant", "https://github.com/IvanCCO/ValorantCompBot", { title: "ValorantCompBot", description: "Bot de Discord que sorteia a composição de agentes da partida. Escrito em Go.", color: "#f0a8ac" }),
+      { text: " e entrei no " },
+      link("South’s Eagles", "https://github.com/orgs/South-s-Eagles/repositories", { title: "South’s Eagles", description: "Projeto da faculdade que conecta sensores e dados para acompanhar níveis de estresse.", color: "#9dd6bd" }),
+      { text: "." },
+    ]],
   },
   {
     year: "2023",
-    paragraphs: [
-      [
-        { text: "Comecei a trabalhar com desenvolvimento backend no " },
-        { text: "C6 Bank", href: "https://c6bank.com", preview: { title: "C6 Bank", color: "#bda8eb", description: "Onde trabalhei com desenvolvimento backend, sistemas financeiros e integrações." } },
-        { text: ", criando sistemas financeiros e integrações." },
-      ],
-    ],
+    paragraphs: [[
+      { text: "Comecei no backend do " },
+      link("C6 Bank", "https://c6bank.com", { title: "C6 Bank", description: "Sistemas financeiros e integrações.", color: "#bda8eb" }),
+      { text: " e mergulhei em " },
+      link("Kubernetes", "https://github.com/IvanCCO/KubeKubeKube", { title: "KubeKubeKube", description: "Anotações e arquivos de configuração do meu aprendizado de clusters.", color: "#92cddd" }),
+      { text: " e " },
+      link("Neovim", "https://github.com/IvanCCO/nvim", { title: "nvim", description: "Minha configuração pessoal, baseada no LazyVim, com meus próprios atalhos.", color: "#9dd6bd" }),
+      { text: "." },
+    ]],
   },
   {
     year: "2022",
-    paragraphs: [
-      [
-        { text: "Entrei na faculdade e comecei a construir projetos como o " },
-        { text: "Point", href: "https://youtu.be/gsrfYBNBXMc?t=86", preview: { title: "Point", color: "#f0a8ac", description: "Assista à apresentação do projeto no YouTube." } },
-        { text: " e o " },
-        { text: "Start Travel", href: "https://github.com/IvanCCO/StarTravel", preview: { title: "Start Travel", color: "#92cddd", description: "Código do projeto que comecei a construir na faculdade." } },
-        { text: "." },
-      ],
-    ],
+    paragraphs: [[
+      { text: "Entrei na faculdade e comecei a construir, como o " },
+      link("Point", "https://youtu.be/gsrfYBNBXMc?t=86", { title: "Point", description: "A apresentação do projeto, no YouTube.", color: "#f0a8ac" }),
+      { text: " e o " },
+      link("Start Travel", "https://github.com/IvanCCO/StarTravel", { title: "Start Travel", description: "Viajar é viver.", color: "#92cddd" }),
+      { text: "." },
+    ]],
+  },
+  { cut: "Muita coisa foi cortada por fins didáticos" },
+  {
+    year: "2004",
+    paragraphs: [[{ text: "Nasci." }]],
   },
 ];
 

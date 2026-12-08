@@ -5,7 +5,7 @@ import mapboxgl from "mapbox-gl";
 import { useState } from "react";
 import { useDisclosure } from "@chakra-ui/react";
 import "mapbox-gl/dist/mapbox-gl.css";
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import Head from "next/head";
 import MarkerModal from "../../../components/MarkerModal";
 
@@ -21,6 +21,11 @@ export default function World({ locations }) {
     "marker-white",
     "marker-yellow",
   ];
+
+  // Ao chegar de outra página (ex.: pela home), sempre começa no topo, sem herdar o scroll anterior.
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, []);
 
   const mapContainer = useRef(null);
   const map = useRef(null);
