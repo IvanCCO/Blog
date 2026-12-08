@@ -10,13 +10,13 @@ export function LabGallery({ items }: { items: LabItem[] }) {
         const external = item.href?.startsWith("https://") || item.href?.startsWith("http://");
         const showCaption = item.showCaption !== false;
         const content = (
-          <figure className={`${styles.card} ${showCaption ? "" : styles.photo}`}>
+          <figure className={`${styles.card} ${showCaption ? "" : styles.photo} ${item.phoneFrame ? styles.phoneCard : ""}`}>
             <Image
               src={item.image}
               alt={item.alt}
               unoptimized
               sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 1168px) calc((100vw - 68px) / 2), 550px"
-              className={styles.image}
+              className={`${styles.image} ${item.phoneFrame ? styles.phoneImage : ""}`}
             />
             {showCaption && (
               <figcaption className={styles.caption}>

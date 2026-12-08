@@ -15,6 +15,8 @@ export type LabItem = {
   href?: string;
   /** Oculta a legenda e os efeitos visuais para fotos simples. */
   showCaption?: boolean;
+  /** Exibe a imagem em um enquadramento vertical de celular. */
+  phoneFrame?: boolean;
 };
 
 export const labItems: LabItem[] = [
@@ -56,5 +58,6 @@ export const labItems: LabItem[] = [
     description: "Juntei minhas tarefas do Notion à porcentagem da vida já vivida: produtividade com prazo de validade.",
     image: mementoTasks,
     alt: "Tela de bloqueio com tarefas sincronizadas do Notion e uma barra mostrando 27,08% da vida já vivida.",
+    phoneFrame: true,
   },
 ];
